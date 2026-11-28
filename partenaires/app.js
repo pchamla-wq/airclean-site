@@ -902,6 +902,7 @@
   $("login-apple").addEventListener("click", function () { providerLogin("apple"); });
   $("login-google").addEventListener("click", function () { providerLogin("google"); });
   $("show-signup").addEventListener("click", function (event) { event.preventDefault(); showSignup(true); });
+$("go-signup").addEventListener("click", function (event) { event.preventDefault(); showSignup(true); });
   $("show-login").addEventListener("click", function (event) { event.preventDefault(); showSignup(false); });
   $("signup-form").addEventListener("submit", signup);
   $("code-form").addEventListener("submit", confirmCode);
