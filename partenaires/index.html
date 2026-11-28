@@ -56,9 +56,9 @@
       <div id="type-chooser" class="card" hidden>
         <h2>Vous êtes…</h2>
         <p class="hint">Choisissez ce qui vous correspond : vous serez ensuite dirigé vers la bonne inscription.</p>
-        <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/">Personne physique / particulier<br><small>(pour travailler en CESU)</small></a></p>
-        <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/">Auto-entrepreneur</a></p>
-        <p class="cta"><button type="button" class="btn" id="choose-company">Société</button></p>
+        <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/?inscription=particulier">Personne physique / particulier<br><small>(pour travailler en CESU)</small></a></p>
+        <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/?inscription=auto_entrepreneur">Auto-entrepreneur</a></p>
+        <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/?inscription=societe">Société</a></p>
         <p class="hint"><a href="#" id="chooser-back">Retour</a></p>
       </div>
       <form id="signup-form" class="card" novalidate hidden>
@@ -99,7 +99,7 @@
   <section id="view-none" hidden>
     <h1>Pas encore partenaire</h1>
     <p class="lede">Ce compte n'a pas encore de dossier partenaire. Inscrivez votre société (Kbis, pièce d'identité du dirigeant), puis revenez ici pour inscrire vos salariés.</p>
-    <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/">Inscrire ma société</a></p>
+    <p class="cta"><a class="btn" href="https://airclean-intervenant.pages.dev/?inscription=societe">Inscrire ma société</a></p>
   </section>
 
   <!-- Espace -->
@@ -191,6 +191,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

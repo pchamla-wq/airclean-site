@@ -911,7 +911,6 @@ function showChooser(on) {
   }
   $("go-signup").addEventListener("click", function (event) { event.preventDefault(); showChooser(true); });
   $("chooser-back").addEventListener("click", function (event) { event.preventDefault(); showChooser(false); });
-  $("choose-company").addEventListener("click", function () { $("type-chooser").hidden = true; showSignup(true); });
   $("signup-apple").addEventListener("click", function () { providerLogin("apple"); });
   $("signup-google").addEventListener("click", function () { providerLogin("google"); });
   $("show-login").addEventListener("click", function (event) { event.preventDefault(); showSignup(false); });
