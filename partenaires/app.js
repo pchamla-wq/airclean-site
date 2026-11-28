@@ -901,8 +901,19 @@
   $("viewer").addEventListener("close", function () { $("viewer-img").removeAttribute("src"); });
   $("login-apple").addEventListener("click", function () { providerLogin("apple"); });
   $("login-google").addEventListener("click", function () { providerLogin("google"); });
-  $("show-signup").addEventListener("click", function (event) { event.preventDefault(); showSignup(true); });
-$("go-signup").addEventListener("click", function (event) { event.preventDefault(); showSignup(true); });
+  $("show-signup").addEventListener("click", function (event) { event.preventDefault(); showChooser(true); });
+function showChooser(on) {
+    $("login-form").hidden = on;
+    $("signup-form").hidden = true;
+    $("code-form").hidden = true;
+    $("type-chooser").hidden = !on;
+    $("login-error").hidden = true;
+  }
+  $("go-signup").addEventListener("click", function (event) { event.preventDefault(); showChooser(true); });
+  $("chooser-back").addEventListener("click", function (event) { event.preventDefault(); showChooser(false); });
+  $("choose-company").addEventListener("click", function () { $("type-chooser").hidden = true; showSignup(true); });
+  $("signup-apple").addEventListener("click", function () { providerLogin("apple"); });
+  $("signup-google").addEventListener("click", function () { providerLogin("google"); });
   $("show-login").addEventListener("click", function (event) { event.preventDefault(); showSignup(false); });
   $("signup-form").addEventListener("submit", signup);
   $("code-form").addEventListener("submit", confirmCode);
