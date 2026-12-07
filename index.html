@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ménage et petite maintenance de votre Airbnb, financés à 50 % par l'État · AirClean</title>
-<meta name="description" content="Le ménage entre deux voyageurs et la petite maintenance de votre appartement Airbnb, financés à 50 % par l'État avec le crédit d'impôt immédiat*. Ménage d'un studio dès 19,50 €. Intervenants vérifiés, photos de chaque pièce. Île-de-France et Normandie.">
+<title>Ménage Airbnb et petite maintenance, 50 % payés par l'État · AirClean</title>
+<meta name="description" content="Ménage entre deux voyageurs et petite maintenance de votre Airbnb, financés à 50 % par l'État*. Studio dès 19,50 €. Île-de-France et Normandie.">
 <link rel="canonical" href="https://pchamla-wq.github.io/airclean-site/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b4f47">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "AirClean",
-  "description": "Ménage à domicile avec crédit d'impôt de 50 % en avance immédiate ; ménage, check-in, check-out et petits travaux pour les locations de courte et moyenne durée.",
+  "description": "Ménage entre deux voyageurs, check-in, check-out et petite maintenance des locations Airbnb de courte et moyenne durée, à prix fixe, en Île-de-France et en Normandie.",
   "url": "https://pchamla-wq.github.io/airclean-site/",
   "image": "https://pchamla-wq.github.io/airclean-site/og.png",
   "priceRange": "19 € – 169 €",
@@ -37,6 +37,78 @@
     { "@type": "Offer", "name": "Petits travaux, prix fixe", "price": "39", "priceCurrency": "EUR" },
     { "@type": "Offer", "name": "Ménage à domicile, de l'heure", "price": "38", "priceCurrency": "EUR" }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Comment fonctionne l'avance immédiate du crédit d'impôt ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Au lieu d'avancer tout le prix et de récupérer 50 % l'année suivante, vous ne payez que votre moitié au moment du ménage. Vous validez chaque prestation sur votre espace particulier de l'URSSAF, qui ne prélève que votre part. La première fois, l'URSSAF vous envoie un e-mail pour activer cet espace."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qui sont les intervenants ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Des auto-entrepreneurs et des sociétés de ménage. Avant leur première mission, nous vérifions leur identité et leur SIRET. Ils sont notés après chaque intervention."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que se passe-t-il si l'intervenant se désiste ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Votre demande repart aussitôt vers les autres intervenants disponibles, et vous êtes prévenu dans l'app. Si personne ne vient, rien n'est prélevé."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puis-je annuler ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, gratuitement dans les 10 minutes qui suivent la commande, ou plus de 24 h avant l'intervention. À moins de 24 h, la moitié du prix est due ; si l'intervenant est déjà en route, le prix entier."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment je paie ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Par carte, dans l'app. Le montant est réservé à la commande et prélevé après l'intervention. La facture est dans l'app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Et si le ménage n'est pas bien fait ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vous le signalez dans l'app, photos à l'appui. Notre équipe compare avec vos photos de référence et tranche."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Le ménage peut-il se commander tout seul ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu entre le départ et l'arrivée suivante."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ai-je droit au crédit d'impôt ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pour le ménage chez vous, oui : dans votre résidence principale, ou secondaire quand vous l'habitez."
+   }
+  }
+ ]
 }
 </script>
 <style>
@@ -404,6 +476,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <a class="txt" href="#location">Locations courte durée</a>
       <a class="txt" href="#prix">Prix</a>
       <a class="txt" href="#questions">Questions</a>
+      <a class="txt" href="guides/">Guides</a>
       <a class="txt" href="partenaires/">Espace intervenant</a>
       <a class="pill" href="https://airclean-client.pages.dev/">Espace client</a>
     </nav>
@@ -641,11 +714,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <h2>Toute l'Île-de-France et toute la Normandie</h2>
       <div class="zones">
         <div class="card">
-          <h3>Île-de-France</h3>
+          <h3><a href="menage-airbnb-ile-de-france.html">Île-de-France</a></h3>
           <ul><li>Paris</li><li>Hauts-de-Seine</li><li>Seine-Saint-Denis</li><li>Val-de-Marne</li><li>Seine-et-Marne</li><li>Yvelines</li><li>Essonne</li><li>Val-d'Oise</li></ul>
         </div>
         <div class="card">
-          <h3>Normandie</h3>
+          <h3><a href="menage-airbnb-normandie.html">Normandie</a></h3>
           <ul><li>Calvados</li><li>Eure</li><li>Manche</li><li>Orne</li><li>Seine-Maritime</li></ul>
           <p class="note">En Normandie, le linge est lavé sur place ou géré par vous : pas de location de linge.</p>
         </div>
@@ -719,6 +792,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <footer>
   <div class="wrap">
     <span>AirClean · Ménage, check-in, check-out et petits travaux pour les locations courte et moyenne durée · Île-de-France et Normandie</span>
+    <span><a href="guides/">Guides</a> · <a href="guides/prix-menage-airbnb.html">Prix du ménage Airbnb</a> · <a href="menage-airbnb-ile-de-france.html">Paris et Île-de-France</a> · <a href="menage-airbnb-normandie.html">Normandie</a></span>
     <span><a href="https://airclean-client.pages.dev/">Espace client</a> · <a href="partenaires/">Espace intervenant</a> · © 2026</span>
   </div>
 </footer>
