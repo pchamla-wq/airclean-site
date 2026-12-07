@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ménage Airbnb en Île-de-France et en Normandie, dès 39 € · AirClean</title>
-<meta name="description" content="Le ménage de votre location courte durée, à prix fixe dès 39 €, sans abonnement ni commission. Intervenants vérifiés, suivi en direct, photos de chaque pièce. Ménage chez vous avec crédit d'impôt de 50 %. Île-de-France et Normandie.">
+<title>Ménage à domicile à moitié prix, crédit d'impôt immédiat de 50 % · AirClean</title>
+<meta name="description" content="Le ménage chez vous à moitié prix : 50 % de crédit d'impôt déduit tout de suite avec l'avance immédiate, soit 19 € de l'heure. Intervenants vérifiés. Et le ménage de vos locations courte durée dès 39 €. Île-de-France et Normandie.">
 <link rel="canonical" href="https://pchamla-wq.github.io/airclean-site/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b4f47">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="AirClean">
-<meta property="og:title" content="Le ménage de votre Airbnb, à l'heure et vérifié en photos. Dès 39 €.">
-<meta property="og:description" content="Prix fixe, sans abonnement ni commission. Intervenants vérifiés, suivi en direct, photos de chaque pièce. Île-de-France et Normandie.">
+<meta property="og:title" content="Le ménage chez vous, à moitié prix tout de suite : 50 % de crédit d'impôt immédiat.">
+<meta property="og:description" content="19 € de l'heure au lieu de 38 €, avec l'avance immédiate du crédit d'impôt (sous conditions). Intervenants vérifiés. Île-de-France et Normandie.">
 <meta property="og:url" content="https://pchamla-wq.github.io/airclean-site/">
 <meta property="og:image" content="https://pchamla-wq.github.io/airclean-site/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "AirClean",
-  "description": "Ménage, check-in, check-out et petits travaux pour les locations de courte et moyenne durée ; ménage à domicile avec crédit d'impôt.",
+  "description": "Ménage à domicile avec crédit d'impôt de 50 % en avance immédiate ; ménage, check-in, check-out et petits travaux pour les locations de courte et moyenne durée.",
   "url": "https://pchamla-wq.github.io/airclean-site/",
   "image": "https://pchamla-wq.github.io/airclean-site/og.png",
-  "priceRange": "39 € – 169 €",
+  "priceRange": "19 € – 169 €",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Île-de-France" },
     { "@type": "AdministrativeArea", "name": "Normandie" }
@@ -41,9 +41,9 @@
 </script>
 <style>
 /* Mise en page : une colonne large et calme ; le parcours de l'intervenant est dessiné comme un
-   itinéraire, parce que c'est ce que le client voit dans l'app. Ordre de la page (décision du
-   7/12/2026) : promesse et prix, engagements, trois étapes, preuve photo, prix, crédit d'impôt,
-   zone, questions. Les six arguments : fiabilité, simplicité, rapidité, contrôle, prix, crédit d'impôt. */
+   itinéraire, parce que c'est ce que le client voit dans l'app. Ordre de la page (décision de
+   Pierre-Yves, 7/12/2026 : le crédit d'impôt immédiat est LE sujet du lancement) : crédit d'impôt
+   immédiat, engagements, comment il marche, locations courte durée, étapes, photos, prix, zone, questions. Les six arguments : fiabilité, simplicité, rapidité, contrôle, prix, crédit d'impôt. */
 :root {
   --bg: #eef2f1;
   --surface: #ffffff;
@@ -320,6 +320,30 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.12; font-weight: 80
 footer { padding-block: 28px; font-size: .88rem; color: var(--ink-3); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
+
+/* Le ticket du crédit d'impôt, en ouverture */
+.bill { background: var(--surface); border-radius: 22px; padding: 26px 28px; box-shadow: var(--shadow); max-width: 420px; justify-self: center; width: 100%; }
+.bill-head { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 14px; border-bottom: 2px dashed var(--line); }
+.bill-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: .98rem; color: var(--ink-2); }
+.bill-row b { white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bill-row.minus b { color: var(--brand-deep); }
+.bill-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; font: 700 1.1rem var(--display); }
+.bill-total strong { font: 800 clamp(2.6rem, 6vw, 3.4rem)/1 var(--display); color: var(--ink); }
+.bill-bar { position: relative; height: 30px; border-radius: 9px; background: var(--brand); margin-top: 18px; overflow: hidden; }
+.bill-bar i { position: absolute; inset: 0 50% 0 0; background: var(--ink); }
+.bill-bar span { position: absolute; left: 50%; right: 0; top: 0; bottom: 0; display: grid; place-items: center; font-size: .74rem; font-weight: 700; color: var(--on-brand); }
+.bill-foot { margin-top: 12px; font-size: .86rem; color: var(--ink-3); }
+.under-cta a { color: var(--brand-deep); font-weight: 600; }
+.tax-steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: t; }
+.tax-steps li { counter-increment: t; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 14px; }
+.tax-steps li::before { content: counter(t); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font: 800 1rem var(--display); }
+.tax-steps b { font: 700 1.05rem/1.3 var(--display); }
+.tax-steps span { color: var(--band-ink-2); font-size: .95rem; }
+.halves .star { margin-top: 18px; }
+.loc .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.loc .intro b { color: var(--ink); }
+@media (max-width: 820px) { .loc .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
 /* Barre d'action fixe, sur téléphone seulement */
 .sticky { display: none; }
 @media (max-width: 820px) {
@@ -368,8 +392,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       AirClean
     </a>
     <nav class="top-links" aria-label="Accès">
-      <a class="txt" href="#prix">Prix</a>
       <a class="txt" href="#credit-impot">Crédit d'impôt</a>
+      <a class="txt" href="#location">Locations courte durée</a>
+      <a class="txt" href="#prix">Prix</a>
       <a class="txt" href="#questions">Questions</a>
       <a class="txt" href="partenaires/">Espace intervenant</a>
       <a class="pill" href="https://airclean-client.pages.dev/">Espace client</a>
@@ -382,17 +407,78 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div>
         <p class="zone-tag">Île-de-France et Normandie</p>
-        <h1>Le ménage de votre Airbnb, <em>à l'heure et vérifié en photos</em>.</h1>
-        <p class="lede">Un prix fixe, <b>sans abonnement ni commission</b>. Vous commandez en 2 minutes, vous suivez l'intervenant sur la carte, et vous comparez ses photos aux vôtres.</p>
-        <p class="from"><strong>39 €</strong><span>le ménage d'un studio, prix TTC annoncé avant de confirmer</span></p>
+        <h1>Le ménage chez vous, <em>à moitié prix tout de suite</em>.</h1>
+        <p class="lede"><b>50 % de crédit d'impôt, déduit immédiatement*</b> : vous ne payez que la moitié, sans attendre votre déclaration d'impôts. Dans votre résidence principale, ou votre résidence secondaire quand vous l'habitez.</p>
+        <p class="from"><strong>19 €</strong><span>de l'heure au lieu de 38 €, intervenant vérifié, prix annoncé d'avance</span></p>
         <div class="cta-row">
-          <a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage
+          <a class="btn" href="https://airclean-client.pages.dev/">Réserver un ménage chez moi
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="link" href="#prix">Voir tous les prix</a>
+          <a class="link" href="#credit-impot">Comment ça marche</a>
         </div>
-        <p class="under-cta">Sans rien installer : l'application fonctionne aussi dans le navigateur.</p>
+        <p class="under-cta">* Avance immédiate du crédit d'impôt, sous conditions : <a href="#conditions">voir les conditions</a>. Vous louez en courte durée ? <a href="#location">Le ménage entre deux voyageurs, dès 39 €</a>.</p>
       </div>
 
+      <div class="bill" aria-label="Exemple : 3 heures de ménage, 114 euros, vous payez 57 euros">
+        <p class="bill-head"><span>Ménage chez vous</span><span>3 heures</span></p>
+        <div class="bill-row"><span>Prix du ménage</span><b>114,00 €</b></div>
+        <div class="bill-row minus"><span>Crédit d'impôt de 50 %, déduit tout de suite*</span><b>− 57,00 €</b></div>
+        <div class="bill-total"><span>Vous payez</span><strong>57 €</strong></div>
+        <div class="bill-bar" aria-hidden="true"><i></i><span>part de l'État</span></div>
+        <p class="bill-foot">Soit 19 € de l'heure. De 2 à 8 heures, le jour qui vous va.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="promises" aria-label="Nos engagements">
+    <div class="wrap">
+      <ul>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span>
+          <div><b>50 % déduits tout de suite*</b><span>Pas d'avance de frais jusqu'à votre déclaration.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><b>Intervenants vérifiés</b><span>Identité et SIRET contrôlés avant la première mission.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></span>
+          <div><b>Prix annoncé d'avance</b><span>Aucun supplément sans votre accord dans l'app.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>Annulation gratuite</b><span>Jusqu'à 24 h avant l'intervention.</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="tax" id="credit-impot">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Le crédit d'impôt immédiat</p>
+        <h2>Vous ne payez que la moitié, dès le premier ménage</h2>
+        <p class="intro">Le ménage à domicile ouvre droit à un crédit d'impôt de 50 %. Avec l'avance immédiate de l'URSSAF, il est déduit au moment du paiement : plus besoin d'attendre l'année suivante.</p>
+        <ol class="tax-steps">
+          <li><b>Vous réservez</b><span>Le jour, l'heure et la durée, de 2 à 8 heures. Le prix et votre part s'affichent avant de confirmer.</span></li>
+          <li><b>L'intervenant vient</b><span>Vérifié par nos soins, suivi en direct dans l'app.</span></li>
+          <li><b>Vous validez et payez la moitié</b><span>Vous confirmez la prestation sur votre espace particulier de l'URSSAF. Seule votre moitié est prélevée.</span></li>
+        </ol>
+        <div class="cta-row"><a class="btn" href="https://airclean-client.pages.dev/">Réserver un ménage chez moi</a></div>
+      </div>
+      <div class="halves" aria-label="Exemple de prix : 38 euros de l'heure, 19 euros après crédit d'impôt">
+        <div class="row"><span>Prix de l'heure</span><s>38 €</s></div>
+        <div class="row"><span>Vous payez</span><span class="big">19 €</span></div>
+        <div class="bar"><i></i></div>
+        <p>2 heures : 76 €, vous payez 38 €. 4 heures : 152 €, vous payez 76 €.</p>
+        <p class="star" id="conditions">* Avance immédiate sous conditions : ménage à votre domicile (résidence principale, ou secondaire quand vous l'habitez), réalisé par un intervenant déclaré services à la personne, et votre accord sur votre espace particulier de l'URSSAF. Crédit d'impôt de 50 % dans la limite de 12 000 € de dépenses par an (plafond majoré selon votre foyer). Le ménage d'un logement loué à des voyageurs n'y ouvre pas droit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="loc">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Vous louez en courte ou moyenne durée</p>
+        <h2>Le ménage entre deux voyageurs, à l'heure et vérifié en photos</h2>
+        <p class="intro">Un prix fixe, <b>sans abonnement ni commission</b>. Vous commandez en 2 minutes, vous suivez l'intervenant sur la carte, et vous comparez ses photos aux vôtres. Check-in, check-out et petits travaux au même endroit.</p>
+        <p class="from"><strong>39 €</strong><span>le ménage d'un studio, prix TTC annoncé avant de confirmer</span></p>
+        <div class="cta-row">
+          <a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage de location</a>
+          <a class="link" href="#prix">Voir tous les prix</a>
+        </div>
+      </div>
       <div class="phone-col">
         <div class="phone" aria-label="Exemple d'écran de suivi dans l'application">
           <div class="screen">
@@ -426,22 +512,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <p class="caption">Exemple de suivi dans l'application</p>
       </div>
     </div>
-  </div>
-
-  <div class="promises" aria-label="Nos engagements">
-    <div class="wrap">
-      <ul>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <div><b>Intervenants vérifiés</b><span>Identité et SIRET contrôlés avant la première mission.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></span>
-          <div><b>Prix annoncé d'avance</b><span>Aucun supplément sans votre accord dans l'app.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg></span>
-          <div><b>Photos de chaque pièce</b><span>Comparées à vos photos de référence, à chaque ménage.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><b>Annulation gratuite</b><span>Jusqu'à 24 h avant l'intervention.</span></div></li>
-      </ul>
-    </div>
-  </div>
+  </section>
 
   <section id="comment">
     <div class="wrap">
@@ -555,29 +626,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     </div>
   </section>
 
-  <section class="tax" id="credit-impot">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Ménage chez vous</p>
-        <h2>Le ménage à domicile, à moitié prix avec le crédit d'impôt</h2>
-        <p class="intro">Pour votre résidence principale, ou votre résidence secondaire quand vous l'habitez. Vous choisissez le nombre d'heures, de 2 à 8, et le jour qui vous va.</p>
-        <ul class="checks">
-          <li>Crédit d'impôt de 50 % des sommes payées.</li>
-          <li>Avance immédiate possible* : vous ne réglez que la moitié.</li>
-          <li>Mêmes engagements : intervenant vérifié, prix annoncé, suivi en direct.</li>
-        </ul>
-        <div class="cta-row"><a class="btn" href="https://airclean-client.pages.dev/">Réserver un ménage chez moi</a></div>
-        <p class="star">* Sous conditions : prestation à votre domicile, avec un intervenant déclaré services à la personne, et votre accord pour l'avance immédiate de l'URSSAF. Le ménage d'un logement loué à des voyageurs n'ouvre pas droit au crédit d'impôt.</p>
-      </div>
-      <div class="halves" aria-label="Exemple de prix : 38 euros de l'heure, 19 euros après crédit d'impôt">
-        <div class="row"><span>Prix de l'heure</span><s>38 €</s></div>
-        <div class="row"><span>Après crédit d'impôt</span><span class="big">19 €</span></div>
-        <div class="bar"><i></i></div>
-        <p>Exemple : 3 heures, 114 €, soit 57 € après crédit d'impôt.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="zone" class="alt">
     <div class="wrap">
       <p class="eyebrow">Où nous intervenons</p>
@@ -601,6 +649,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <p class="eyebrow">Questions</p>
       <h2>Ce qu'on nous demande le plus</h2>
       <div class="faq">
+        <details>
+          <summary>Comment fonctionne l'avance immédiate du crédit d'impôt ?</summary>
+          <p>Au lieu d'avancer tout le prix et de récupérer 50 % l'année suivante, vous ne payez que votre moitié au moment du ménage. Vous validez chaque prestation sur votre espace particulier de l'URSSAF, qui ne prélève que votre part. La première fois, l'URSSAF vous envoie un e-mail pour activer cet espace.</p>
+        </details>
         <details>
           <summary>Qui sont les intervenants ?</summary>
           <p>Des auto-entrepreneurs et des sociétés de ménage. Avant leur première mission, nous vérifions leur identité et leur SIRET. Ils sont notés après chaque intervention.</p>
@@ -663,8 +715,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <span><b>Dès 39 €</b><br>prix fixe, sans abonnement</span>
-  <a class="btn" href="https://airclean-client.pages.dev/" tabindex="-1">Commander</a>
+  <span><b>19 € de l'heure*</b><br>après crédit d'impôt immédiat</span>
+  <a class="btn" href="https://airclean-client.pages.dev/" tabindex="-1">Réserver</a>
 </div>
 
 <script>
