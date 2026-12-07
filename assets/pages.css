@@ -1,0 +1,80 @@
+/* Feuille commune des pages Guides et des pages régionales (rubrique SEO, 7/12/2026).
+   Mêmes couleurs et mêmes polices que la page d'accueil. */
+:root {
+  --bg: #eef2f1; --surface: #ffffff; --surface-2: #f4f7f6; --line: #dbe4e1;
+  --ink: #0f2e2b; --ink-2: #4d6460; --ink-3: #6f8580;
+  --brand: #0ea88f; --brand-deep: #0b6e63; --brand-soft: #d8f0ea; --on-brand: #ffffff; --cta: #0b6e63;
+  --display: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1715; --surface: #12221f; --surface-2: #172b27; --line: #243934;
+    --ink: #e9f2f0; --ink-2: #a9bdb8; --ink-3: #8fa49f;
+    --brand: #2cc4a9; --brand-deep: #6fdcc7; --brand-soft: #16382f; --on-brand: #06231e; --cta: #2cc4a9;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: var(--brand-deep); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; letter-spacing: -.01em; line-height: 1.2; }
+.nw { white-space: nowrap; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.narrow { max-width: 760px; }
+
+.promo { display: block; background: var(--brand); color: #fff; text-align: center; text-decoration: none; padding: 12px var(--gutter-r) 12px var(--gutter-l); font: 800 1.05rem/1.3 var(--display); }
+
+.top { padding-block: 18px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.25rem var(--display); text-decoration: none; color: var(--ink); }
+.logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; }
+.top-links { display: flex; align-items: center; gap: 10px 20px; flex-wrap: wrap; }
+.top-links .txt { font-weight: 600; font-size: .92rem; text-decoration: none; color: var(--ink-2); }
+.top-links .txt:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 760px) { .top-links .txt { display: none; } }
+.pill { display: inline-block; padding: 9px 16px; border-radius: 999px; text-decoration: none; background: var(--ink); color: var(--bg); font-weight: 600; font-size: .92rem; }
+
+.crumbs { font-size: .88rem; color: var(--ink-3); margin: 8px 0 0; }
+.crumbs a { color: var(--ink-2); }
+article h1, .hub h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin: 12px 0 16px; }
+.lede { font-size: 1.15rem; color: var(--ink-2); margin: 0 0 28px; }
+article h2 { font-size: 1.55rem; margin: 40px 0 12px; }
+article h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+article p, article li { color: var(--ink); }
+article ul, article ol { padding-left: 1.3em; }
+article li { margin: 6px 0; }
+.meta { font-size: .88rem; color: var(--ink-3); }
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--surface); border-radius: 14px; overflow: hidden; font-size: .98rem; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-2); font-family: var(--display); }
+tr:last-child td { border-bottom: 0; }
+
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin: 28px 0; }
+.box.cta { background: var(--brand-soft); border-color: transparent; }
+.box.cta strong { font: 800 1.3rem/1.25 var(--display); display: block; margin-bottom: 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 13px 22px; margin-top: 14px; border-radius: 14px; background: var(--cta); color: var(--on-brand); text-decoration: none; font: 700 1.05rem/1.2 var(--display); }
+.btn:hover { filter: brightness(1.08); }
+.small { font-size: .85rem; color: var(--ink-3); }
+
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 10px 0; }
+.faq summary { font-weight: 700; cursor: pointer; }
+.faq details p { margin: 10px 0 0; color: var(--ink-2); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin: 24px 0 40px; }
+.cards a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-decoration: none; color: var(--ink); }
+.cards a:hover { border-color: var(--brand); }
+.cards h2, .cards h3 { font-size: 1.2rem; margin: 0 0 8px; }
+.cards p { margin: 0; color: var(--ink-2); font-size: .96rem; }
+.hub h2.sec { font-size: 1.4rem; margin: 36px 0 0; }
+
+.more { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.more ul { list-style: none; padding: 0; }
+
+footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-3); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+footer a { color: var(--ink-2); }
