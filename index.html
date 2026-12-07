@@ -135,6 +135,10 @@ p { margin: 0; }
 .link:hover { text-decoration: underline; }
 .under-cta { margin-top: 12px; font-size: .9rem; color: var(--ink-3); }
 
+/* Bandeau du crédit d'impôt, tout en haut (demande de Pierre-Yves, 7/12/2026 : « en gros, en gras ») */
+.promo { display: block; background: var(--brand); color: #fff; text-align: center; text-decoration: none; padding: 14px var(--gutter-r) 14px var(--gutter-l); }
+.promo strong { font: 800 clamp(1.15rem, 2.6vw, 1.7rem)/1.2 var(--display); letter-spacing: -.01em; }
+.promo:hover strong { text-decoration: underline; }
 /* Ouverture */
 .hero .wrap {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
@@ -382,6 +386,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 </style>
 </head>
 <body>
+
+<a class="promo" href="#credit-impot"><strong>Et en plus, vous bénéficiez de 50 % de crédit d'impôt !</strong></a>
 
 <header class="top">
   <div class="wrap">
