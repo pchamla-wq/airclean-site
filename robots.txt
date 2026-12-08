@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /partenaires/
 
-Sitemap: https://pchamla-wq.github.io/airclean-site/sitemap.xml
+Sitemap: https://didam.fr/sitemap.xml
