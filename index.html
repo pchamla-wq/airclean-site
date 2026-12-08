@@ -297,9 +297,18 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
   footer .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Ouverture Didam (assets/intro.js) : logo en fondu sur fond nuit, puis la page. */
+#intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #13233F; color: #F7F4EE; transition: opacity .5s ease-out; cursor: pointer; }
+#intro svg { width: min(240px, 60vw); height: auto; opacity: 0; transform: scale(.88); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+#intro.on svg { opacity: 1; transform: none; }
+#intro.fin { opacity: 0; pointer-events: none; }
+.intro-ouverte, .intro-ouverte body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { #intro svg { transform: none; } }
 </style>
 </head>
 <body>
+<script src="assets/intro.js"></script>
 
 <header class="entete" id="entete">
   <div class="wrap">
