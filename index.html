@@ -46,10 +46,10 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Comment fonctionne l'avance immédiate du crédit d'impôt ?",
+   "name": "Comment fonctionne le crédit d'impôt ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Au lieu d'avancer tout le prix et de récupérer 50 % l'année suivante, vous ne payez que votre moitié au moment du ménage. Vous validez chaque prestation sur votre espace particulier de l'URSSAF, qui ne prélève que votre part. La première fois, l'URSSAF vous envoie un e-mail pour activer cet espace."
+    "text": "Vous payez le ménage, puis la moitié vous revient l'année suivante : elle est déduite de votre impôt, ou remboursée si vous n'en payez pas. Cela vaut pour le ménage de votre résidence principale, fait par un intervenant déclaré services à la personne."
    }
   },
   {
@@ -97,7 +97,7 @@
    "name": "Le ménage peut-il se commander tout seul ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu entre le départ et l'arrivée suivante."
+    "text": "Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu avant la prochaine arrivée."
    }
   },
   {
@@ -105,7 +105,7 @@
    "name": "Ai-je droit au crédit d'impôt ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Oui, si votre Airbnb est votre résidence principale, ou une résidence secondaire que vous habitez aussi. Les conditions sont détaillées sous les exemples de prix."
+    "text": "Oui, pour le ménage de votre résidence principale, y compris quand vous la louez de temps en temps. Les conditions sont détaillées sous les exemples de prix."
    }
   }
  ]
@@ -321,7 +321,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
       <a href="guides/">Guides</a>
     </nav>
     <a class="lien" href="partenaires/">Devenir intervenant</a>
-    <a class="btn" href="https://airclean-client.pages.dev/">Espace client</a>
+    <a class="btn" href="https://client.didam.fr/">Espace client</a>
   </div>
 </header>
 
@@ -333,12 +333,12 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         <h1>Tout pour votre Airbnb, <em>en toute sérénité.</em></h1>
         <p class="chapeau">Ménage, accueil des voyageurs, linge et petites réparations de vos locations courte et moyenne durée, par des intervenants vérifiés. Vous commandez en 2 minutes, on s'occupe du reste.</p>
         <div class="actions">
-          <a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage</a>
+          <a class="btn" href="https://client.didam.fr/">Commander un ménage</a>
           <a class="btn clair" href="#services">Voir les prix</a>
         </div>
         <a class="etat" href="#etat">
           <span class="rond">50&nbsp;%</span>
-          <span><b>L'État prend en charge 50&nbsp;%*</b><span>Studio&nbsp;: <s>39&nbsp;€</s> vous payez 19,50&nbsp;€</span></span>
+          <span><b>L'État prend en charge 50&nbsp;%*</b><span>Studio&nbsp;: <s>39&nbsp;€</s> 19,50&nbsp;€ après crédit d'impôt</span></span>
         </a>
         <ul class="confiance">
           <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prix fixé à l'avance</li>
@@ -396,7 +396,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         <div class="carte">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 8l4-4h10l4 4-3 3v9H6v-9z"/></svg></span>
           <h3>Linge</h3>
-          <p>Draps et serviettes loués, ou lavés et séchés sur place.</p>
+          <p>Draps et serviettes loués (Île-de-France), ou lavés et séchés sur place.</p>
           <p class="prix">dès <b>5&nbsp;€</b></p>
         </div>
         <div class="carte">
@@ -415,7 +415,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
       <div class="moitie">
         <div>
           <h2>L'État prend en charge <em>50&nbsp;%</em></h2>
-          <p>Avec l'avance immédiate du crédit d'impôt, la moitié est déduite au moment du paiement. Vous ne payez que votre part, sans attendre l'année suivante.</p>
+          <p>Pour le ménage de votre résidence principale, le crédit d'impôt vous rend la moitié de ce que vous payez&nbsp;: déduite de votre impôt, ou remboursée si vous n'en payez pas.</p>
         </div>
         <div>
           <div class="exemples">
@@ -423,7 +423,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
             <div><span>Ménage d'un 2 pièces</span><span><s>52&nbsp;€</s><b>26&nbsp;€</b></span></div>
             <div><span>Ménage d'un 3 pièces</span><span><s>69&nbsp;€</s><b>34,50&nbsp;€</b></span></div>
           </div>
-          <p class="conditions" id="conditions">* Avance immédiate sous conditions : ménage à votre domicile (résidence principale, ou secondaire quand vous l'habitez), réalisé par un intervenant déclaré services à la personne, et votre accord sur votre espace particulier de l'URSSAF. Crédit d'impôt de 50 % dans la limite de 12 000 € de dépenses par an (plafond majoré selon votre foyer).</p>
+          <p class="conditions" id="conditions">* Crédit d'impôt sous conditions : ménage de votre résidence principale, y compris quand vous la louez de temps en temps, réalisé par un intervenant déclaré services à la personne. Dans la limite de 12 000 € de dépenses par an (plafond majoré selon votre foyer).</p>
         </div>
       </div>
     </div>
@@ -445,8 +445,8 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
       <div class="titre"><h2>Pourquoi les hôtes nous font confiance</h2></div>
       <div class="grille engagements">
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Prix fixé à l'avance</h3><p>Aucune surprise, aucun supplément sans votre accord.</p></div>
-        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Rapide</h3><p>Commandé en 2 minutes, l'intervenant arrive tout de suite.</p></div>
-        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>À l'heure</h3><p>Le bureau décide du départ. Un retard est pénalisé.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Rapide</h3><p>Commandé en 2 minutes. En urgence, un intervenant part sous 30 minutes.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>À l'heure</h3><p>Le bureau fixe l'heure de départ et suit chaque intervenant en direct.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><h3>Contrôlé en photos</h3><p>Vérifié par l'IA, puis par une personne de l'équipe.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Intervenants vérifiés</h3><p>Identité et SIRET contrôlés avant la première mission.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></span><h3>Une équipe qui répond</h3><p>Un souci ? Vous le signalez dans l'app, on tranche vite.</p></div>
@@ -470,14 +470,14 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
     <div class="wrap">
       <div class="titre"><h2>Vos questions</h2></div>
       <div class="faq">
-        <details><summary>Comment fonctionne l'avance immédiate du crédit d'impôt ?</summary><p>Au lieu d'avancer tout le prix et de récupérer 50 % l'année suivante, vous ne payez que votre moitié au moment du ménage. Vous validez chaque prestation sur votre espace particulier de l'URSSAF, qui ne prélève que votre part. La première fois, l'URSSAF vous envoie un e-mail pour activer cet espace.</p></details>
+        <details><summary>Comment fonctionne le crédit d'impôt ?</summary><p>Vous payez le ménage, puis la moitié vous revient l'année suivante : elle est déduite de votre impôt, ou remboursée si vous n'en payez pas. Cela vaut pour le ménage de votre résidence principale, fait par un intervenant déclaré services à la personne.</p></details>
         <details><summary>Qui sont les intervenants ?</summary><p>Des auto-entrepreneurs et des sociétés de ménage. Avant leur première mission, nous vérifions leur identité et leur SIRET. Ils sont notés après chaque intervention.</p></details>
         <details><summary>Que se passe-t-il si l'intervenant se désiste ?</summary><p>Votre demande repart aussitôt vers les autres intervenants disponibles, et vous êtes prévenu dans l'app. Si personne ne vient, rien n'est prélevé.</p></details>
         <details><summary>Puis-je annuler ?</summary><p>Oui, gratuitement dans les 10 minutes qui suivent la commande, ou plus de 24 h avant l'intervention. À moins de 24 h, la moitié du prix est due ; si l'intervenant est déjà en route, le prix entier.</p></details>
         <details><summary>Comment je paie ?</summary><p>Par carte, dans l'app. Le montant est réservé à la commande et prélevé après l'intervention. La facture est dans l'app.</p></details>
         <details><summary>Et si le ménage n'est pas bien fait ?</summary><p>Vous le signalez dans l'app, photos à l'appui. Notre équipe compare avec vos photos de référence et tranche.</p></details>
-        <details><summary>Le ménage peut-il se commander tout seul ?</summary><p>Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu entre le départ et l'arrivée suivante.</p></details>
-        <details><summary>Ai-je droit au crédit d'impôt ?</summary><p>Oui, si votre Airbnb est votre résidence principale, ou une résidence secondaire que vous habitez aussi. Les conditions sont détaillées sous les exemples de prix.</p></details>
+        <details><summary>Le ménage peut-il se commander tout seul ?</summary><p>Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu avant la prochaine arrivée.</p></details>
+        <details><summary>Ai-je droit au crédit d'impôt ?</summary><p>Oui, pour le ménage de votre résidence principale, y compris quand vous la louez de temps en temps. Les conditions sont détaillées sous les exemples de prix.</p></details>
       </div>
     </div>
   </section>
@@ -486,7 +486,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
     <div class="wrap">
       <h2>Votre premier ménage, commandé en 2 minutes</h2>
       <p>Sur ordinateur ou sur téléphone, sans rien installer.</p>
-      <div class="actions"><a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage</a></div>
+      <div class="actions"><a class="btn" href="https://client.didam.fr/">Commander un ménage</a></div>
     </div>
   </section>
 </main>
@@ -499,12 +499,12 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
     </div>
     <div><h4>Didam</h4><ul><li><a href="#services">Services</a></li><li><a href="#etat">50 % pris en charge</a></li><li><a href="#questions">Questions</a></li></ul></div>
     <div><h4>Guides</h4><ul><li><a href="guides/">Tous les guides</a></li><li><a href="guides/prix-menage-airbnb.html">Prix du ménage Airbnb</a></li><li><a href="menage-airbnb-ile-de-france.html">Île-de-France</a></li><li><a href="menage-airbnb-normandie.html">Normandie</a></li></ul></div>
-    <div><h4>Accès</h4><ul><li><a href="https://airclean-client.pages.dev/">Espace client</a></li><li><a href="partenaires/">Devenir intervenant</a></li><li><a href="mailto:pchamla80@gmail.com">Nous écrire</a></li></ul></div>
+    <div><h4>Accès</h4><ul><li><a href="https://client.didam.fr/">Espace client</a></li><li><a href="partenaires/">Devenir intervenant</a></li><li><a href="mailto:pchamla80@gmail.com">Nous écrire</a></li></ul></div>
     <p class="bas">© 2026 Didam · <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
   </div>
 </footer>
 
-<a class="btn fixe" id="fixe" href="https://airclean-client.pages.dev/" tabindex="-1">Commander un ménage</a>
+<a class="btn fixe" id="fixe" href="https://client.didam.fr/" tabindex="-1">Commander un ménage</a>
 
 <script>
 (function () {
