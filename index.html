@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Didam, tout pour votre Airbnb : l'État prend en charge 50 %</title>
-<meta name="description" content="Didam, tout pour votre Airbnb : ménage, check-in, check-out, linge et petite maintenance de vos locations courte et moyenne durée. Une gestion simple, et l'État prend en charge 50 %*. Île-de-France et Normandie.">
+<title>Didam · Tout pour votre Airbnb : ménage, accueil, linge et réparations</title>
+<meta name="description" content="Ménage, check-in, check-out, linge et petites réparations de vos locations courte et moyenne durée, par des intervenants vérifiés. Prix fixés à l'avance, 50 % pris en charge par l'État*. Île-de-France et Normandie.">
 <link rel="canonical" href="https://didam.fr/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0b4f47">
+<meta name="theme-color" content="#F7F4EE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Didam">
-<meta property="og:title" content="Didam, tout pour votre Airbnb. Et l'État prend en charge 50 %.">
-<meta property="og:description" content="Uniquement la location courte et moyenne durée : ménage, check-in, check-out, linge et petite maintenance dans une seule app. Votre gestion devient simple, et l'État prend en charge 50 %* : un studio dès 19,50 € au lieu de 39 €.">
+<meta property="og:title" content="Didam · Tout pour votre Airbnb, en toute sérénité">
+<meta property="og:description" content="Ménage, accueil des voyageurs, linge et petites réparations, par des intervenants vérifiés. Prix fixés à l'avance, 50 % pris en charge par l'État*.">
 <meta property="og:url" content="https://didam.fr/">
 <meta property="og:image" content="https://didam.fr/og.png">
 <meta property="og:image:width" content="1200">
@@ -105,757 +105,403 @@
    "name": "Ai-je droit au crédit d'impôt ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Oui, si votre Airbnb est votre résidence principale, ou une résidence secondaire que vous habitez aussi. Les conditions sont sous l'astérisque, en haut de la page."
+    "text": "Oui, si votre Airbnb est votre résidence principale, ou une résidence secondaire que vous habitez aussi. Les conditions sont détaillées sous les exemples de prix."
    }
   }
  ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Mise en page : une colonne large et calme ; le parcours de l'intervenant est dessiné comme un
-   itinéraire, parce que c'est ce que le client voit dans l'app. Ordre de la page (décision de
-   Pierre-Yves, 7/12/2026 : le crédit d'impôt immédiat est LE sujet du lancement) : crédit d'impôt
-   immédiat, engagements, comment il marche, locations courte durée, étapes, photos, prix, zone, questions. Les six arguments : fiabilité, simplicité, rapidité, contrôle, prix, crédit d'impôt. */
+/* Charte Didam : nuit #13233F, lin #F7F4EE, menthe #1FC7A3, soleil #FFC93C, or #F2A900 ; Figtree.
+   Ton : calme et rassurant, peu de mots, des cartes blanches sur fond lin. */
 :root {
-  --bg: #eef2f1;
-  --surface: #ffffff;
-  --surface-2: #f4f7f6;
-  --line: #dbe4e1;
-  --ink: #0f2e2b;
-  --ink-2: #4d6460;
-  --ink-3: #6f8580;
-  --brand: #0ea88f;
-  --brand-deep: #0b6e63;
-  --brand-soft: #d8f0ea;
-  --on-brand: #ffffff;
-  --cta: #0b6e63;
-  --band: #0b4f47;
-  --band-ink: #ffffff;
-  --band-ink-2: #b9dcd5;
-  --phone: #0f2e2b;
-  --map: #e3ece9;
-  --map-road: #ffffff;
-  --shadow: 0 24px 60px -24px rgba(15, 46, 43, .35);
-
-  --display: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --nuit: #13233F; --lin: #F7F4EE; --menthe: #1FC7A3; --menthe-fonce: #0E8F75; --menthe-pale: #E3F6F0;
+  --soleil: #FFC93C; --or: #F2A900; --texte: #13233F; --doux: #56607a; --trait: #E6E0D5; --carte: #FFFFFF;
+  --r: 20px; --ombre: 0 1px 2px rgba(19,35,63,.06), 0 8px 24px rgba(19,35,63,.06);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1715; --surface: #12221f; --surface-2: #172b27; --line: #243934;
-    --ink: #e9f2f0; --ink-2: #a9bdb8; --ink-3: #8fa49f;
-    --brand: #2cc4a9; --brand-deep: #6fdcc7; --brand-soft: #16382f; --on-brand: #06231e; --cta: #2cc4a9;
-    --band: #0f2d29; --band-ink: #ffffff; --band-ink-2: #a9cfc7;
-    --phone: #030807; --map: #1b302b; --map-road: #2a443e;
-    --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1715; --surface: #12221f; --surface-2: #172b27; --line: #243934;
-  --ink: #e9f2f0; --ink-2: #a9bdb8; --ink-3: #8fa49f;
-  --brand: #2cc4a9; --brand-deep: #6fdcc7; --brand-soft: #16382f; --on-brand: #06231e; --cta: #2cc4a9;
-  --band: #0f2d29; --band-ink: #ffffff; --band-ink-2: #a9cfc7;
-  --phone: #030807; --map: #1b302b; --map-road: #2a443e;
-  --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip;
-}
-img, svg { max-width: 100%; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--lin); color: var(--texte); font: 17px/1.6 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1, h2, h3 { margin: 0; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 800; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; }
+h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 p { margin: 0; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: max(4vw, 16px); }
+section { padding-block: clamp(56px, 8vw, 96px); }
+.titre { max-width: 640px; margin-bottom: 36px; }
+.titre p { color: var(--doux); margin-top: 12px; font-size: 18px; }
 .nw { white-space: nowrap; }
 
-.wrap { max-width: 1080px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--nuit); color: var(--lin); font-weight: 700; text-decoration: none; transition: transform .15s, background .15s; }
+.btn:hover { background: #1d3257; transform: translateY(-1px); }
+.btn.clair { background: transparent; color: var(--nuit); box-shadow: inset 0 0 0 1.5px var(--nuit); }
+.btn.clair:hover { background: rgba(19,35,63,.05); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--menthe); outline-offset: 3px; }
 
 /* En-tête */
-.top { padding-block: 18px; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.25rem var(--display); text-decoration: none; }
-.logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; }
-.top-links { display: flex; align-items: center; gap: 10px 20px; flex-wrap: wrap; justify-content: flex-end; }
-.top-links .txt { font-weight: 600; font-size: .92rem; text-decoration: none; color: var(--ink-2); }
-.top-links .txt:hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 760px) { .top-links .txt { display: none; } }
-@media (max-width: 420px) { .top .wrap { flex-wrap: wrap; } }
-.pill {
-  display: inline-block; padding: 9px 16px; border-radius: 999px; text-decoration: none;
-  background: var(--ink); color: var(--bg); font-weight: 600; font-size: .92rem;
-}
-.pill.pill-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.entete { position: sticky; top: 0; z-index: 10; background: rgba(247,244,238,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; }
+.entete.ombre { border-bottom-color: var(--trait); }
+.entete .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+.logo { color: var(--nuit); flex: none; }
+.logo svg { height: 28px; width: auto; }
+.menu { display: flex; gap: 22px; margin-right: auto; white-space: nowrap; }
+.lien, .entete .btn { white-space: nowrap; }
+@media (max-width: 1100px) { .menu { display: none; } .entete .lien { margin-left: auto; } }
+@media (max-width: 720px) { .entete .btn { margin-left: auto; } }
+.menu a, .lien { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--doux); }
+.menu a:hover, .lien:hover { color: var(--nuit); }
+.entete .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
 
-/* Boutons d'action */
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 24px;
-  border-radius: 14px; background: var(--cta); color: var(--on-brand); text-decoration: none;
-  font: 700 1.08rem/1.2 var(--display); box-shadow: 0 10px 24px -12px rgba(11, 110, 99, .8);
-}
-.btn:hover { filter: brightness(1.08); }
-.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.link { font-weight: 600; color: var(--brand-deep); text-decoration: none; }
-.link:hover { text-decoration: underline; }
-.under-cta { margin-top: 12px; font-size: .9rem; color: var(--ink-3); }
-
-/* Bandeau du crédit d'impôt, tout en haut (demande de Pierre-Yves, 7/12/2026 : « en gros, en gras ») */
-.promo { display: block; background: var(--brand); color: #fff; text-align: center; text-decoration: none; padding: 22px var(--gutter-r) 22px var(--gutter-l); }
-.promo strong { display: block; font: 900 clamp(1.6rem, 4.4vw, 3rem)/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
-.promo strong .nw { display: inline; margin: 0; font: inherit; }
-.promo > span { display: block; margin-top: 6px; font: 700 clamp(1rem, 2vw, 1.35rem)/1.3 var(--display); opacity: .95; }
-.promo:hover strong { text-decoration: underline; }
 /* Ouverture */
-.hero .wrap {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  gap: 48px; align-items: center; padding-block: 32px 64px;
-}
-.zone-tag {
-  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
-  background: var(--surface); color: var(--ink-2); font-size: .86rem; font-weight: 600; margin-bottom: 18px;
-}
-.zone-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
-.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.04; font-weight: 800; }
-.hero h1 em { font-style: normal; color: var(--brand-deep); }
-.lede { margin-top: 20px; font-size: 1.15rem; color: var(--ink-2); max-width: 32em; }
-.lede b { color: var(--ink); }
-.from { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-.from strong { font: 800 2.2rem/1 var(--display); color: var(--ink); }
-.from span { color: var(--ink-2); font-size: .95rem; }
+.ouverture { padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px); }
+.ouverture .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pastille { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--carte); box-shadow: var(--ombre); font-size: 14px; font-weight: 600; color: var(--doux); }
+.pastille i { width: 8px; height: 8px; border-radius: 50%; background: var(--menthe); }
+.ouverture h1 { margin-top: 22px; }
+.ouverture h1 em { font-style: normal; color: var(--menthe-fonce); }
+.chapeau { font-size: clamp(18px, 1.6vw, 20px); color: var(--doux); margin-top: 20px; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.etat { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 16px 20px; background: var(--carte); border-radius: var(--r); box-shadow: var(--ombre); max-width: 460px; text-decoration: none; }
+.etat .rond { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--soleil); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: var(--nuit); }
+.etat b { display: block; font-size: 17px; }
+.etat span { font-size: 15px; color: var(--doux); }
+.etat s { color: #9aa1b2; }
+.confiance { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: var(--doux); }
+.confiance li { display: flex; align-items: center; gap: 8px; }
+.confiance svg { width: 18px; height: 18px; stroke: var(--menthe-fonce); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Téléphone de l'ouverture */
+.scene { position: relative; justify-self: center; width: min(100%, 420px); }
+.scene::before { content: ""; position: absolute; inset: 8% -4% 4%; border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%; background: var(--menthe-pale); }
+.tel { position: relative; width: 272px; margin: 0 auto; padding: 12px; border-radius: 44px; background: var(--nuit); box-shadow: 0 30px 60px rgba(19,35,63,.25); }
+.ecran { border-radius: 34px; overflow: hidden; background: #fff; }
+.carte-plan { height: 180px; background: #EEF3EF; }
+.carte-plan .route { fill: none; stroke: #fff; stroke-width: 10; }
+.carte-plan .trajet { fill: none; stroke: var(--menthe); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 7; }
+.suivi { padding: 16px 18px 20px; }
+.suivi small { font-size: 12px; color: var(--doux); font-weight: 600; }
+.suivi strong { display: block; font-size: 18px; margin-top: 2px; }
+.suivi ol { list-style: none; margin: 14px 0 0; padding: 0; font-size: 13.5px; }
+.suivi li { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--doux); }
+.suivi li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #cfd4de; }
+.suivi li.fait::before { background: var(--menthe); border-color: var(--menthe); }
+.suivi li.encours { color: var(--nuit); font-weight: 700; }
+.suivi li.encours::before { border-color: var(--menthe); box-shadow: 0 0 0 4px var(--menthe-pale); }
+.bulle { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(19,35,63,.14); font-size: 14px; font-weight: 600; }
+.bulle i { width: 30px; height: 30px; border-radius: 50%; background: var(--menthe); display: grid; place-items: center; }
+.bulle i svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bulle.b1 { left: -8%; top: 30%; }
+.bulle.b2 { right: -4%; top: 12%; }
+.bulle.b2 i { background: var(--soleil); }
+.bulle.b2 i svg { stroke: var(--nuit); }
+
+/* Services */
+.grille { display: grid; gap: 20px; }
+.services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.carte { background: var(--carte); border-radius: var(--r); padding: 26px; box-shadow: var(--ombre); }
+.services .carte { display: flex; flex-direction: column; }
+.ico { width: 52px; height: 52px; border-radius: 16px; background: var(--menthe-pale); display: grid; place-items: center; margin-bottom: 18px; }
+.ico svg { width: 26px; height: 26px; stroke: var(--menthe-fonce); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.carte p { color: var(--doux); margin-top: 8px; font-size: 16px; }
+.prix { margin-top: auto; padding-top: 18px; font-size: 15px; color: var(--doux); }
+.prix b { font-size: 22px; color: var(--nuit); }
+.prix-lien { margin-top: 22px; }
+.prix-lien a { font-weight: 700; color: var(--menthe-fonce); }
+
+/* 50 % */
+.moitie { background: var(--nuit); color: var(--lin); border-radius: 32px; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.moitie h2 em { font-style: normal; color: var(--soleil); }
+.moitie > div > p { color: #c9d2e3; margin-top: 16px; font-size: 18px; max-width: 30em; }
+.exemples { background: rgba(255,255,255,.06); border-radius: var(--r); padding: 8px 24px; }
+.exemples div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.exemples div:last-of-type { border-bottom: 0; }
+.exemples span { color: #c9d2e3; }
+.exemples s { color: #8d97ad; margin-right: 10px; }
+.exemples b { font-size: 22px; color: #fff; }
+.conditions { font-size: 13.5px; line-height: 1.5; color: #aab3c5; margin-top: 18px; }
+
+/* Étapes */
+.etapes { grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: e; }
+.etapes .carte { position: relative; padding-top: 30px; }
+.etapes .carte::before { counter-increment: e; content: counter(e); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--nuit); color: var(--lin); font-weight: 800; margin-bottom: 18px; }
 
 /* Engagements */
-.promises { background: var(--surface); padding-block: 34px; }
-.promises ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
-.promises li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
-.promises .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; }
-.promises .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--brand-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.promises b { display: block; font: 700 1rem/1.3 var(--display); }
-.promises span { display: block; margin-top: 2px; font-size: .88rem; line-height: 1.4; color: var(--ink-2); }
+.engagements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.engagements .carte { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.engagements .ico { margin: 0; grid-row: span 2; }
+.engagements p { margin-top: 2px; }
 
-/* Téléphone d'exemple */
-.phone-col { display: grid; justify-items: center; gap: 14px; }
-.phone {
-  width: min(100%, 310px); border-radius: 42px; padding: 10px; background: var(--phone);
-  box-shadow: var(--shadow);
-}
-.screen { border-radius: 33px; overflow: hidden; background: var(--surface); }
-.map { display: block; width: 100%; height: auto; background: var(--map); }
-.map .road { stroke: var(--map-road); stroke-width: 9; stroke-linecap: round; fill: none; }
-.map .route { stroke: var(--brand); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 9; fill: none; }
-.map .stop { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
-.map .home { fill: var(--ink); }
-.map text { font: 600 10px var(--body); fill: var(--ink-2); }
-.agent { transition: transform 1.4s cubic-bezier(.5, 0, .2, 1); }
-.agent circle:first-child { fill: var(--brand); opacity: .25; }
-.agent circle:last-child { fill: var(--brand); stroke: var(--surface); stroke-width: 3; }
-.status { padding: 14px 18px 4px; }
-.status small { color: var(--ink-3); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-.status strong { display: block; font: 700 1.12rem/1.3 var(--display); min-height: 1.5em; }
-.track { list-style: none; margin: 0; padding: 8px 18px 20px; }
-.track li {
-  display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center;
-  padding-block: 7px; font-size: .86rem; color: var(--ink-3); position: relative;
-}
-.track li::before {
-  content: ""; width: 10px; height: 10px; border-radius: 50%; justify-self: center;
-  border: 2px solid var(--line); background: var(--surface); z-index: 1;
-}
-.track li + li::after {
-  content: ""; position: absolute; left: 8px; top: -50%; height: 100%; width: 2px; background: var(--line);
-}
-.track li.done { color: var(--ink-2); }
-.track li.done::before { background: var(--brand); border-color: var(--brand); }
-.track li.done + li::after, .track li.now::after { background: var(--brand); }
-.track li.now { color: var(--ink); font-weight: 650; }
-.track li.now::before { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
-.track time { font-variant-numeric: tabular-nums; font-size: .78rem; color: var(--ink-3); font-weight: 400; }
-.caption { font-size: .85rem; color: var(--ink-3); }
-
-/* Sections */
-section { padding-block: 72px; }
-.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-deep); }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.12; font-weight: 800; margin-top: 10px; }
-.intro { margin-top: 14px; color: var(--ink-2); max-width: 38em; }
-.alt { background: var(--surface); }
-
-/* Trois étapes */
-.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: step; }
-.steps li { counter-increment: step; border-top: 3px solid var(--brand); padding-top: 18px; }
-.steps li::before {
-  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--brand); color: var(--on-brand); font: 800 1.05rem var(--display); margin-bottom: 14px;
-}
-.steps h3 { font-size: 1.25rem; }
-.steps p { margin-top: 8px; color: var(--ink-2); font-size: .98rem; }
-.steps .tag { margin: 10px 0 0; display: inline-block; }
-.tag {
-  display: inline-block; padding: 2px 10px; border-radius: 999px;
-  background: var(--brand-soft); color: var(--brand-deep); font: 600 .78rem var(--body);
-}
-
-/* Photos de référence */
-.proof .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.pair figure { margin: 0; }
-.pair svg { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--surface-2); }
-.pair .wall { fill: var(--surface-2); }
-.pair .floor { fill: var(--line); }
-.pair .bed { fill: var(--brand-soft); }
-.pair .frame { fill: var(--ink-3); }
-.pair .pillow { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
-.pair .guide { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 5 5; }
-.pair .ok { fill: var(--brand); }
-.pair .tick { fill: none; stroke: var(--on-brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.pair figcaption { margin-top: 8px; font-size: .86rem; color: var(--ink-2); }
-.checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; color: var(--ink-2); }
-.checks li { position: relative; padding-left: 24px; }
-.checks li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 10px; height: 5px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
-
-/* Prix */
-.prices { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; margin-top: 36px; align-items: start; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
-.alt .card { background: var(--bg); }
-.card h3 { font-size: 1.2rem; }
-.card .sub { margin-top: 4px; font-size: .9rem; color: var(--ink-2); }
-.grid-price { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .96rem; }
-.grid-price th, .grid-price td { padding: 9px 0; border-top: 1px solid var(--line); text-align: left; }
-.grid-price thead th { border-top: 0; font-size: .8rem; color: var(--ink-3); font-weight: 600; }
-.grid-price td + td, .grid-price th + th { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 12px; }
-.grid-price td:nth-child(2) { font-weight: 700; }
-.side { display: grid; gap: 24px; }
-.line-price { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .96rem; }
-.line-price b { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.card .note { margin-top: 12px; font-size: .86rem; color: var(--ink-3); }
-.small { font-size: .88rem; color: var(--ink-3); margin-top: 18px; max-width: 46em; }
-
-/* Crédit d'impôt */
-.tax { background: var(--band); color: var(--band-ink); }
-.tax .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
-.tax .eyebrow { color: var(--band-ink-2); }
-.tax .intro { color: var(--band-ink-2); }
-.tax .checks { color: var(--band-ink-2); }
-.tax .checks li::before { border-color: var(--band-ink); }
-.tax .btn { background: var(--band-ink); color: var(--band); box-shadow: none; }
-.halves { background: rgba(255, 255, 255, .08); border-radius: 22px; padding: 26px; }
-.halves .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .16); }
-.halves .row:last-of-type { border-bottom: 0; }
-.halves .big { font: 800 clamp(2.4rem, 6vw, 3.4rem)/1 var(--display); white-space: nowrap; }
-.halves s { opacity: .65; white-space: nowrap; }
-.halves .bar { height: 14px; border-radius: 7px; background: rgba(255, 255, 255, .18); margin-top: 16px; overflow: hidden; }
-.halves .bar i { display: block; width: 50%; height: 100%; background: var(--brand); }
-.halves p { font-size: .86rem; color: var(--band-ink-2); margin-top: 10px; }
-.star { font-size: .82rem; color: var(--band-ink-2); margin-top: 18px; max-width: 40em; }
-
-/* Zone */
-.zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
-.zones ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.zones li { padding: 5px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep); font-size: .88rem; font-weight: 600; }
+/* Zones */
+.zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zones a.carte { text-decoration: none; transition: transform .15s; }
+.zones a.carte:hover { transform: translateY(-2px); }
+.zones .villes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.zones .villes span { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: var(--lin); color: var(--doux); font-weight: 600; }
 
 /* Questions */
-.faq { margin-top: 32px; max-width: 760px; }
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary {
-  cursor: pointer; list-style: none; padding: 18px 36px 18px 0; position: relative;
-  font: 700 1.08rem/1.35 var(--display);
-}
+.faq { max-width: 780px; }
+.faq details { background: var(--carte); border-radius: 16px; box-shadow: var(--ombre); margin-bottom: 12px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 24px; font-weight: 700; position: relative; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font: 400 1.6rem/1 var(--body); color: var(--brand-deep); }
+.faq summary::after { content: "+"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 500; color: var(--menthe-fonce); }
 .faq details[open] summary::after { content: "–"; }
-.faq details p { padding: 0 0 18px; color: var(--ink-2); max-width: 40em; }
+.faq details p { padding: 0 24px 22px; color: var(--doux); }
 
-/* Téléchargement */
-.get { background: var(--band); color: var(--band-ink); }
-.get .eyebrow { color: var(--band-ink-2); }
-.get .intro, .get .hint { color: var(--band-ink-2); }
-.get .btn { background: var(--band-ink); color: var(--band); box-shadow: none; }
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.store {
-  display: inline-flex; align-items: center; gap: 12px; min-width: 190px;
-  padding: 11px 18px 11px 16px; border-radius: 14px; text-decoration: none;
-  background: transparent; color: var(--band-ink); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); position: relative;
-}
-.store svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
-.store small { display: block; font-size: .7rem; opacity: .75; line-height: 1.2; }
-.store b { display: block; font: 700 1.08rem/1.2 var(--display); }
-.store .soon {
-  position: absolute; top: -9px; right: -6px; padding: 2px 9px; border-radius: 999px;
-  background: var(--brand); color: var(--on-brand); font-size: .68rem; font-weight: 700; letter-spacing: .03em;
-}
-.store[aria-disabled="true"] { cursor: default; }
-.hint { margin-top: 14px; font-size: .9rem; }
-.runner-line { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .18); color: var(--band-ink-2); }
-.runner-line a { color: var(--band-ink); font-weight: 600; }
+/* Fin de page */
+.fin { text-align: center; }
+.fin h2 { max-width: 16em; margin: 0 auto; }
+.fin p { color: var(--doux); margin-top: 12px; font-size: 18px; }
+.fin .actions { justify-content: center; }
+footer { border-top: 1px solid var(--trait); padding-block: 40px; font-size: 15px; color: var(--doux); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+footer .logo svg { height: 24px; }
+footer h4 { margin: 0 0 10px; font-size: 14px; color: var(--nuit); }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { padding: 3px 0; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--nuit); text-decoration: underline; }
+footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--trait); font-size: 14px; }
 
-footer { padding-block: 28px; font-size: .88rem; color: var(--ink-3); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+/* Bouton fixe sur téléphone */
+.fixe { display: none; }
 
-
-/* Le ticket du crédit d'impôt, en ouverture */
-.bill { background: var(--surface); border-radius: 22px; padding: 26px 28px; box-shadow: var(--shadow); max-width: 420px; justify-self: center; width: 100%; }
-.bill-head { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 14px; border-bottom: 2px dashed var(--line); }
-.bill-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: .98rem; color: var(--ink-2); }
-.bill-row b { white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
-.bill-row.minus b { color: var(--brand-deep); }
-.bill-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; font: 700 1.1rem var(--display); }
-.bill-total strong { font: 800 clamp(2.4rem, 5.5vw, 3.2rem)/1 var(--display); color: var(--ink); white-space: nowrap; }
-.bill-bar { position: relative; height: 30px; border-radius: 9px; background: var(--brand); margin-top: 18px; overflow: hidden; }
-.bill-bar i { position: absolute; inset: 0 50% 0 0; background: var(--ink); }
-.bill-bar span { position: absolute; left: 50%; right: 0; top: 0; bottom: 0; display: grid; place-items: center; font-size: .74rem; font-weight: 700; color: var(--on-brand); }
-.bill-foot { margin-top: 12px; font-size: .86rem; color: var(--ink-3); }
-.under-cta a { color: var(--brand-deep); font-weight: 600; }
-.tax-steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: t; }
-.tax-steps li { counter-increment: t; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 14px; }
-.tax-steps li::before { content: counter(t); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font: 800 1rem var(--display); }
-.tax-steps b { font: 700 1.05rem/1.3 var(--display); }
-.tax-steps span { color: var(--band-ink-2); font-size: .95rem; }
-.halves .star { margin-top: 18px; }
-.loc .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
-.loc .intro b { color: var(--ink); }
-@media (max-width: 820px) { .loc .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-
-/* Barre d'action fixe, sur téléphone seulement */
-.sticky { display: none; }
-@media (max-width: 820px) {
-  .sticky {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; gap: 12px; align-items: center; justify-content: space-between;
-    padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
-    background: var(--surface); box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, .25);
-    transform: translateY(110%); transition: transform .25s ease;
-  }
-  .sticky.on { transform: none; }
-  .sticky span { font-size: .9rem; color: var(--ink-2); line-height: 1.3; }
-  .sticky b { color: var(--ink); }
-  .sticky .btn { min-height: 46px; padding: 11px 18px; font-size: 1rem; flex: none; }
-  body { padding-bottom: 76px; }
-}
-
-@media (max-width: 900px) {
-  .promises ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 980px) {
+  .menu { display: none; }
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .engagements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
-  .hero .wrap, .proof .wrap, .tax .wrap, .prices, .zones { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .hero .wrap { padding-block: 12px 48px; }
-  .phone { width: min(100%, 280px); }
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  section { padding-block: 56px; }
+  .ouverture .wrap, .moitie { grid-template-columns: minmax(0, 1fr); }
+  .scene { margin-top: 12px; }
+  .etapes, .zones { grid-template-columns: minmax(0, 1fr); }
+  footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 480px) {
-  .promises ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .btn { width: 100%; justify-content: center; }
-  .sticky .btn { width: auto; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .entete .lien { display: none; }
+  .services, .engagements { grid-template-columns: minmax(0, 1fr); }
+  .actions .btn { flex: 1 1 100%; }
+  .tel { width: 236px; }
+  .bulle { font-size: 13px; padding: 10px 12px; }
+  .bulle.b1 { left: 0; }
+  .bulle.b2 { right: 0; }
+  .fixe { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; transform: translateY(150%); transition: transform .25s; box-shadow: 0 10px 30px rgba(19,35,63,.3); }
+  .fixe.voir { transform: none; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .agent, .sticky { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 
-<a class="promo" href="#credit-impot"><strong>L'État prend en charge 50&nbsp;% de votre Airbnb&nbsp;!</strong><span>Ménage, check-in, check-out, linge et petite maintenance de vos locations courte et moyenne durée*</span></a>
-
-<header class="top">
+<header class="entete" id="entete">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Didam, accueil">
-      <svg class="logo-word" viewBox="-4 -170 596 176" height="30" role="img" aria-label="Didam"><g stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none">  <circle cx="50" cy="-50" r="36"/><line x1="86" y1="-150" x2="86" y2="-14"/>  <line x1="140" y1="-86" x2="140" y2="-14"/>  <circle cx="230" cy="-50" r="36"/><line x1="266" y1="-150" x2="266" y2="-14"/>  <circle cx="360" cy="-50" r="36"/><line x1="396" y1="-86" x2="396" y2="-14"/>  <path d="M454,-14 V-58 a30,30 0 0 1 60,0 V-14 M514,-58 a30,30 0 0 1 60,0 V-14"/></g><path transform="translate(117.0 -161.0) scale(1.9167)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F2A900"/></svg>
-    </a>
-    <nav class="top-links" aria-label="Accès">
-      <a class="txt" href="#credit-impot">50 % pris en charge</a>
-      <a class="txt" href="#location">Votre Airbnb</a>
-      <a class="txt" href="#prix">Prix</a>
-      <a class="txt" href="#questions">Questions</a>
-      <a class="txt" href="guides/">Guides</a>
-      <a class="txt" href="partenaires/">Espace intervenant</a>
-      <a class="pill" href="https://airclean-client.pages.dev/">Espace client</a>
+    <a class="logo" href="#" aria-label="Didam, accueil"><svg viewBox="-4 -170 596 176" role="img" aria-label="Didam"><g stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none">  <circle cx="50" cy="-50" r="36"/><line x1="86" y1="-150" x2="86" y2="-14"/>  <line x1="140" y1="-86" x2="140" y2="-14"/>  <circle cx="230" cy="-50" r="36"/><line x1="266" y1="-150" x2="266" y2="-14"/>  <circle cx="360" cy="-50" r="36"/><line x1="396" y1="-86" x2="396" y2="-14"/>  <path d="M454,-14 V-58 a30,30 0 0 1 60,0 V-14 M514,-58 a30,30 0 0 1 60,0 V-14"/></g><path transform="translate(117.0 -161.0) scale(1.9167)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F2A900"/></svg></a>
+    <nav class="menu" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#etat">50 % pris en charge</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#questions">Questions</a>
+      <a href="guides/">Guides</a>
     </nav>
+    <a class="lien" href="partenaires/">Devenir intervenant</a>
+    <a class="btn" href="https://airclean-client.pages.dev/">Espace client</a>
   </div>
 </header>
 
 <main>
-  <div class="hero">
+  <div class="ouverture">
     <div class="wrap">
       <div>
-        <p class="zone-tag">Île-de-France et Normandie</p>
-        <h1>Didam, tout pour votre Airbnb. <em>Et l'État prend en charge <span class="nw">50&nbsp;%</span>.</em></h1>
-        <p class="lede">Nous ne faisons que ça&nbsp;: la location courte et moyenne durée. Ménage, check-in, check-out, linge et petite maintenance, commandés en 2 minutes dans une seule app. Votre gestion devient simple, et <b>l'État prend en charge <span class="nw">50&nbsp;%</span>*</b>&nbsp;: vous ne payez que la moitié, tout de suite.</p>
-        <p class="from"><strong>19,50 €</strong><span>le ménage d'un studio au lieu de 39 €, intervenant vérifié, photos de chaque pièce</span></p>
-        <div class="cta-row">
-          <a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="link" href="#prix">Voir tous les prix</a>
+        <span class="pastille"><i></i>Île-de-France et Normandie</span>
+        <h1>Tout pour votre Airbnb, <em>en toute sérénité.</em></h1>
+        <p class="chapeau">Ménage, accueil des voyageurs, linge et petites réparations de vos locations courte et moyenne durée, par des intervenants vérifiés. Vous commandez en 2 minutes, on s'occupe du reste.</p>
+        <div class="actions">
+          <a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage</a>
+          <a class="btn clair" href="#services">Voir les prix</a>
         </div>
-        <p class="under-cta">* Crédit d'impôt sous conditions : <a href="#conditions">voir les conditions</a>.</p>
-      </div>
-
-      <div class="bill" aria-label="Exemple : ménage d'un 2 pièces et changement d'ampoules, 91 euros, vous payez 45,50 euros">
-        <p class="bill-head"><span>Votre Airbnb · 2 pièces</span><span>Avant l'arrivée des voyageurs</span></p>
-        <div class="bill-row"><span>Ménage, lits refaits, photos</span><b>52,00 €</b></div>
-        <div class="bill-row"><span>Petite maintenance : ampoules</span><b>39,00 €</b></div>
-        <div class="bill-row minus"><span>Payé par l'État, 50 %*</span><b>− 45,50 €</b></div>
-        <div class="bill-total"><span>Vous payez</span><strong>45,50 €</strong></div>
-        <div class="bill-bar" aria-hidden="true"><i></i><span>part de l'État</span></div>
-        <p class="bill-foot">Prix fixes, annoncés avant de commander. Sans abonnement ni commission.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="promises" aria-label="Nos engagements">
-    <div class="wrap">
-      <ul>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></span>
-          <div><b>Prix fixé à l'avance</b><span>Aucune surprise : le prix s'affiche avant de commander, aucun supplément sans votre accord.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span>
-          <div><b>50 % pris en charge par l'État*</b><span>Crédit d'impôt déduit tout de suite, sans avance de frais.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
-          <div><b>Rapide</b><span>Vous commandez en 2 minutes, l'intervenant arrive tout de suite.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><b>À l'heure</b><span>C'est le bureau qui décide quand l'intervenant doit partir. En retard, il est pénalisé.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span>
-          <div><b>Contrôlé en photos</b><span>Chaque pièce photographiée, vérifiée par l'intelligence artificielle puis par une personne du bureau.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <div><b>Intervenants vérifiés</b><span>Identité et SIRET contrôlés avant la première mission.</span></div></li>
-      </ul>
-    </div>
-  </div>
-
-  <section class="tax" id="credit-impot">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">L'État prend en charge 50&nbsp;%</p>
-        <h2>Vous ne payez que la moitié, dès la première intervention</h2>
-        <p class="intro">Ménage, check-in, check-out et petite maintenance de votre Airbnb&nbsp;: 50&nbsp;% de crédit d'impôt*, déduit tout de suite grâce à l'avance immédiate de l'URSSAF. Plus besoin d'attendre l'année suivante.</p>
-        <ol class="tax-steps">
-          <li><b>Vous commandez</b><span>Le jour et l'intervention, en 2 minutes. Le prix s'affiche avant de confirmer.</span></li>
-          <li><b>L'intervenant vient</b><span>Vérifié par nos soins, suivi en direct dans l'app.</span></li>
-          <li><b>Vous validez et payez la moitié</b><span>Vous confirmez la prestation sur votre espace particulier de l'URSSAF. Seule votre moitié est prélevée.</span></li>
-        </ol>
-        <div class="cta-row"><a class="btn" href="https://airclean-client.pages.dev/">Commander pour mon Airbnb</a></div>
-      </div>
-      <div class="halves" aria-label="Exemple : ménage d'un 2 pièces, 52 euros, vous payez 26 euros">
-        <div class="row"><span>Ménage d'un 2 pièces</span><s>52 €</s></div>
-        <div class="row"><span>Vous payez</span><span class="big">26 €</span></div>
-        <div class="bar"><i></i></div>
-        <p>Studio : 39 €, vous payez 19,50 €. 3 pièces : 69 €, vous payez 34,50 €.</p>
-        <p class="star" id="conditions">* Avance immédiate sous conditions : ménage à votre domicile (résidence principale, ou secondaire quand vous l'habitez), réalisé par un intervenant déclaré services à la personne, et votre accord sur votre espace particulier de l'URSSAF. Crédit d'impôt de 50 % dans la limite de 12 000 € de dépenses par an (plafond majoré selon votre foyer).</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="location" class="loc">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Uniquement la location courte et moyenne durée</p>
-        <h2>Votre Airbnb géré simplement, à l'heure et vérifié en photos</h2>
-        <p class="intro">Un prix fixe, <b>sans abonnement ni commission</b>. Vous commandez en 2 minutes, vous suivez l'intervenant sur la carte, et vous comparez ses photos aux vôtres. Check-in, check-out et petits travaux au même endroit.</p>
-        <p class="from"><strong>19,50 €</strong><span>le ménage d\'un studio, 39 € dont 50 % pris en charge par l\'État*</span></p>
-        <div class="cta-row">
-          <a class="btn" href="https://airclean-client.pages.dev/">Commander pour mon Airbnb</a>
-          <a class="link" href="#prix">Voir tous les prix</a>
-        </div>
-      </div>
-      <div class="phone-col">
-        <div class="phone" aria-label="Exemple d'écran de suivi dans l'application">
-          <div class="screen">
-            <svg class="map" viewBox="0 0 290 190" role="img" aria-label="Carte : l'intervenant passe par le stock puis se rend au logement">
-              <path class="road" d="M-10 150 L300 120"/>
-              <path class="road" d="M70 -10 L120 200"/>
-              <path class="road" d="M190 -10 L215 200"/>
-              <path class="road" d="M-10 55 L300 40"/>
-              <path class="route" d="M34 150 L103 140 L92 96 L92 52 L196 46 L238 44"/>
-              <rect class="stop" x="82" y="86" width="20" height="20" rx="5"/>
-              <text x="108" y="100">Stock</text>
-              <circle class="home" cx="238" cy="44" r="9"/>
-              <text x="218" y="68">Chez vous</text>
-              <g class="agent" id="agent" style="transform: translate(150px, 49px)">
-                <circle r="15"/><circle r="8"/>
-              </g>
-            </svg>
-            <div class="status">
-              <small>Ménage · Paris 10</small>
-              <strong id="status">Karim arrive dans 8 min</strong>
-            </div>
-            <ol class="track" id="track">
-              <li class="done"><span>Commande confirmée</span><time>9:02</time></li>
-              <li class="done"><span>Karim a accepté</span><time>9:06</time></li>
-              <li class="done"><span>Linge récupéré au stock</span><time>9:31</time></li>
-              <li class="now"><span>En route vers chez vous</span><time>9:44</time></li>
-              <li><span>Ménage et photos</span><time></time></li>
-            </ol>
-          </div>
-        </div>
-        <p class="caption">Exemple de suivi dans l'application</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="comment">
-    <div class="wrap">
-      <p class="eyebrow">Comment ça marche</p>
-      <h2>Trois étapes, et personne à appeler</h2>
-      <p class="intro">Ménage, check-in, check-out ou petits travaux : chaque étape s'affiche dans l'app au moment où elle se produit.</p>
-      <ol class="steps">
-        <li>
-          <h3>Vous commandez</h3>
-          <p>Le logement, le service, le jour et l'heure. Le prix s'affiche avant de confirmer.</p>
-          <span class="tag">Ou en automatique avec votre calendrier Airbnb ou Booking</span>
-        </li>
-        <li>
-          <h3>Vous suivez</h3>
-          <p>Vous voyez qui a accepté, sa position sur la carte et son heure d'arrivée.</p>
-          <span class="tag">En urgence : pour dans 1 h 30</span>
-        </li>
-        <li>
-          <h3>Vous vérifiez</h3>
-          <p>Photos de chaque pièce, heure de fin et facture dans l'app. Un souci ? Vous le signalez, photos à l'appui.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="proof alt">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Le contrôle, pièce par pièce</p>
-        <h2>Vous montrez une fois comment le logement doit être rendu</h2>
-        <p class="intro">Photographiez chaque pièce telle que vous la voulez. À chaque ménage, l'intervenant refait la même photo, sous le même angle, et vous comparez d'un coup d'œil, où que vous soyez.</p>
-        <ul class="checks">
-          <li>L'heure d'arrivée et l'heure de fin sont enregistrées.</li>
-          <li>Les photos ne peuvent pas être reprises d'un ménage précédent.</li>
-          <li>Vous donnez votre avis après chaque intervention.</li>
+        <a class="etat" href="#etat">
+          <span class="rond">50&nbsp;%</span>
+          <span><b>L'État prend en charge 50&nbsp;%*</b><span>Studio&nbsp;: <s>39&nbsp;€</s> vous payez 19,50&nbsp;€</span></span>
+        </a>
+        <ul class="confiance">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prix fixé à l'avance</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Intervenants vérifiés</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chaque pièce en photo</li>
         </ul>
       </div>
-      <div class="pair" aria-hidden="true">
-        <figure>
-          <svg viewBox="0 0 200 150">
-            <rect class="wall" width="200" height="150"/><rect class="floor" y="112" width="200" height="38"/>
-            <rect class="frame" x="36" y="52" width="128" height="34" rx="6"/>
-            <rect class="bed" x="30" y="80" width="140" height="42" rx="8"/>
-            <rect class="pillow" x="50" y="68" width="42" height="22" rx="7"/><rect class="pillow" x="108" y="68" width="42" height="22" rx="7"/>
-          </svg>
-          <figcaption>Votre photo de référence</figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="0 0 200 150">
-            <rect class="wall" width="200" height="150"/><rect class="floor" y="112" width="200" height="38"/>
-            <rect class="frame" x="36" y="52" width="128" height="34" rx="6"/>
-            <rect class="bed" x="30" y="80" width="140" height="42" rx="8"/>
-            <rect class="pillow" x="50" y="68" width="42" height="22" rx="7"/><rect class="pillow" x="108" y="68" width="42" height="22" rx="7"/>
-            <rect class="guide" x="22" y="44" width="156" height="86" rx="10"/>
-            <circle class="ok" cx="170" cy="28" r="15"/><path class="tick" d="M163 28l5 5 9-10"/>
-          </svg>
-          <figcaption>La photo de l'intervenant, après le ménage</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <section id="prix">
-    <div class="wrap">
-      <p class="eyebrow">Nos prix</p>
-      <h2>Un prix fixe par intervention, sans abonnement</h2>
-      <p class="intro">Pas de commission sur vos loyers, pas de mandat : vous commandez ce dont vous avez besoin, quand vous en avez besoin.</p>
-
-      <div class="prices">
-        <div class="card" id="menage">
-          <h3>Ménage avant l'arrivée de vos voyageurs</h3>
-          <p class="sub">Produits fournis, lits refaits, photos de chaque pièce.</p>
-          <table class="grid-price">
-            <thead><tr><th>Logement</th><th>Standard</th><th>Approfondi</th></tr></thead>
-            <tbody>
-              <tr><td>Studio, jusqu'à 30 m²</td><td>39 €</td><td>55 €</td></tr>
-              <tr><td>2 pièces, 31 à 45 m²</td><td>52 €</td><td>75 €</td></tr>
-              <tr><td>3 pièces, 46 à 65 m²</td><td>69 €</td><td>99 €</td></tr>
-              <tr><td>4 pièces, 66 à 90 m²</td><td>95 €</td><td>135 €</td></tr>
-              <tr><td>91 à 120 m²</td><td>119 €</td><td>169 €</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Approfondi : vitres, four, frigo et joints en plus. Une commande urgente (intervention dans l'heure et demie) est majorée de 30 %.</p>
-        </div>
-
-        <div class="side">
-          <div class="card" id="checkin">
-            <h3>Check-in, check-out</h3>
-            <p class="sub">Quelqu'un accueille vos voyageurs ou reprend les clés.</p>
-            <div class="line-price"><span>Accueil et remise des clés</span><b>dès 22 €</b></div>
-            <div class="line-price"><span>Avec état des lieux signé par le voyageur</span><b>dès 29 €</b></div>
-          </div>
-          <div class="card" id="travaux">
-            <h3>Petits travaux</h3>
-            <p class="sub">Ampoule, évier bouché, serrure, volet, petit montage.</p>
-            <div class="line-price"><span>Forfait fixe, annoncé avant</span><b>dès 39 €</b></div>
-            <p class="note">Toute pièce à acheter vous est demandée dans l'app avant l'achat.</p>
+      <div class="scene" aria-hidden="true">
+        <div class="tel">
+          <div class="ecran">
+            <svg class="carte-plan" viewBox="0 0 248 180" width="100%" preserveAspectRatio="xMidYMid slice">
+              <path class="route" d="M-10 140 L260 112"/><path class="route" d="M60 -10 L100 190"/><path class="route" d="M170 -10 L190 190"/><path class="route" d="M-10 48 L260 36"/>
+              <path class="trajet" d="M30 138 L92 130 L80 44 L200 38"/>
+              <circle cx="200" cy="38" r="9" fill="#13233F"/><circle cx="200" cy="38" r="3.5" fill="#FFC93C"/>
+              <circle cx="128" cy="41" r="13" fill="#1FC7A3" opacity=".25"/><circle cx="128" cy="41" r="7" fill="#1FC7A3"/>
+            </svg>
+            <div class="suivi">
+              <small>Ménage · Paris 11<sup>e</sup></small>
+              <strong>Karim arrive dans 8 min</strong>
+              <ol>
+                <li class="fait">Commande confirmée</li>
+                <li class="fait">Karim a accepté</li>
+                <li class="encours">En route vers votre logement</li>
+                <li>Ménage et photos</li>
+              </ol>
+            </div>
           </div>
         </div>
+        <div class="bulle b1"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>8 photos vérifiées</div>
+        <div class="bulle b2"><i><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></i>Arrivé à l'heure</div>
       </div>
+    </div>
+  </div>
 
-      <div class="card" id="linge" style="margin-top:24px">
-        <h3>Le linge, comme vous voulez</h3>
-        <p class="sub">Dans tous les cas, laissez un jeu de draps propre dans le logement.</p>
-        <div class="line-price"><span>Je m'occupe du linge</span><b>0 €</b></div>
-        <div class="line-price"><span>Linge lavé et séché sur place, avec votre lave-linge et votre sèche-linge</span><b>5 €</b></div>
-        <div class="line-price"><span>Location de linge propre, Île-de-France seulement</span><b>12 € le lit</b></div>
-        <p class="note">Location : serviettes 5 € par personne. Le trajet jusqu'à la blanchisserie est facturé 8 € au plus.</p>
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="titre">
+        <h2>Nos services</h2>
+        <p>Des prix fixes, affichés avant de commander. Sans abonnement ni commission sur vos loyers.</p>
       </div>
-      <p class="small">Prix TTC, par passage. Au-delà de 120 m², 30 € par tranche de 30 m² (45 € en approfondi). Le prix exact de votre logement s'affiche dans l'app avant de confirmer.</p>
+      <div class="grille services">
+        <div class="carte">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3>Ménage</h3>
+          <p>Le logement propre et les lits faits avant l'arrivée de vos voyageurs.</p>
+          <p class="prix">dès <b>39&nbsp;€</b></p>
+        </div>
+        <div class="carte">
+          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span>
+          <h3>Check-in et check-out</h3>
+          <p>Accueil des voyageurs, remise des clés et état des lieux.</p>
+          <p class="prix">dès <b>22&nbsp;€</b></p>
+        </div>
+        <div class="carte">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 8l4-4h10l4 4-3 3v9H6v-9z"/></svg></span>
+          <h3>Linge</h3>
+          <p>Draps et serviettes loués, ou lavés et séchés sur place.</p>
+          <p class="prix">dès <b>5&nbsp;€</b></p>
+        </div>
+        <div class="carte">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+          <h3>Petites réparations</h3>
+          <p>Ampoule, chasse d'eau, joint, meuble à monter.</p>
+          <p class="prix">dès <b>39&nbsp;€</b></p>
+        </div>
+      </div>
+      <p class="prix-lien"><a href="guides/prix-menage-airbnb.html">Tous les prix, logement par logement →</a></p>
     </div>
   </section>
 
-  <section id="zone" class="alt">
+  <section id="etat" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Où nous intervenons</p>
-      <h2>Toute l'Île-de-France et toute la Normandie</h2>
-      <div class="zones">
-        <div class="card">
-          <h3><a href="menage-airbnb-ile-de-france.html">Île-de-France</a></h3>
-          <ul><li>Paris</li><li>Hauts-de-Seine</li><li>Seine-Saint-Denis</li><li>Val-de-Marne</li><li>Seine-et-Marne</li><li>Yvelines</li><li>Essonne</li><li>Val-d'Oise</li></ul>
+      <div class="moitie">
+        <div>
+          <h2>L'État prend en charge <em>50&nbsp;%</em></h2>
+          <p>Avec l'avance immédiate du crédit d'impôt, la moitié est déduite au moment du paiement. Vous ne payez que votre part, sans attendre l'année suivante.</p>
         </div>
-        <div class="card">
-          <h3><a href="menage-airbnb-normandie.html">Normandie</a></h3>
-          <ul><li>Calvados</li><li>Eure</li><li>Manche</li><li>Orne</li><li>Seine-Maritime</li></ul>
-          <p class="note">En Normandie, le linge est lavé sur place ou géré par vous : pas de location de linge.</p>
+        <div>
+          <div class="exemples">
+            <div><span>Ménage d'un studio</span><span><s>39&nbsp;€</s><b>19,50&nbsp;€</b></span></div>
+            <div><span>Ménage d'un 2 pièces</span><span><s>52&nbsp;€</s><b>26&nbsp;€</b></span></div>
+            <div><span>Ménage d'un 3 pièces</span><span><s>69&nbsp;€</s><b>34,50&nbsp;€</b></span></div>
+          </div>
+          <p class="conditions" id="conditions">* Avance immédiate sous conditions : ménage à votre domicile (résidence principale, ou secondaire quand vous l'habitez), réalisé par un intervenant déclaré services à la personne, et votre accord sur votre espace particulier de l'URSSAF. Crédit d'impôt de 50 % dans la limite de 12 000 € de dépenses par an (plafond majoré selon votre foyer).</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="questions">
+  <section id="comment" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Questions</p>
-      <h2>Ce qu'on nous demande le plus</h2>
+      <div class="titre"><h2>Comment ça marche</h2></div>
+      <div class="grille etapes">
+        <div class="carte"><h3>Vous commandez</h3><p>Votre logement, le jour, le service. Le prix s'affiche avant de confirmer.</p></div>
+        <div class="carte"><h3>L'intervenant arrive</h3><p>Le bureau fixe son heure de départ. Vous le suivez sur la carte.</p></div>
+        <div class="carte"><h3>Vous vérifiez</h3><p>Une photo de chaque pièce, contrôlée par l'IA puis par notre équipe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="titre"><h2>Pourquoi les hôtes nous font confiance</h2></div>
+      <div class="grille engagements">
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Prix fixé à l'avance</h3><p>Aucune surprise, aucun supplément sans votre accord.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Rapide</h3><p>Commandé en 2 minutes, l'intervenant arrive tout de suite.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>À l'heure</h3><p>Le bureau décide du départ. Un retard est pénalisé.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><h3>Contrôlé en photos</h3><p>Vérifié par l'IA, puis par une personne de l'équipe.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Intervenants vérifiés</h3><p>Identité et SIRET contrôlés avant la première mission.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></span><h3>Une équipe qui répond</h3><p>Un souci ? Vous le signalez dans l'app, on tranche vite.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="titre"><h2>Où nous intervenons</h2></div>
+      <div class="grille zones">
+        <a class="carte" href="menage-airbnb-ile-de-france.html"><h3>Île-de-France</h3><p>Paris et toute la région.</p>
+          <div class="villes"><span>Paris</span><span>Boulogne</span><span>Versailles</span><span>Saint-Denis</span><span>Marne-la-Vallée</span></div></a>
+        <a class="carte" href="menage-airbnb-normandie.html"><h3>Normandie</h3><p>La côte et les grandes villes.</p>
+          <div class="villes"><span>Deauville</span><span>Trouville</span><span>Honfleur</span><span>Caen</span><span>Rouen</span><span>Le Havre</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" style="padding-top:0">
+    <div class="wrap">
+      <div class="titre"><h2>Vos questions</h2></div>
       <div class="faq">
-        <details>
-          <summary>Comment fonctionne l'avance immédiate du crédit d'impôt ?</summary>
-          <p>Au lieu d'avancer tout le prix et de récupérer 50 % l'année suivante, vous ne payez que votre moitié au moment du ménage. Vous validez chaque prestation sur votre espace particulier de l'URSSAF, qui ne prélève que votre part. La première fois, l'URSSAF vous envoie un e-mail pour activer cet espace.</p>
-        </details>
-        <details>
-          <summary>Qui sont les intervenants ?</summary>
-          <p>Des auto-entrepreneurs et des sociétés de ménage. Avant leur première mission, nous vérifions leur identité et leur SIRET. Ils sont notés après chaque intervention.</p>
-        </details>
-        <details>
-          <summary>Que se passe-t-il si l'intervenant se désiste ?</summary>
-          <p>Votre demande repart aussitôt vers les autres intervenants disponibles, et vous êtes prévenu dans l'app. Si personne ne vient, rien n'est prélevé.</p>
-        </details>
-        <details>
-          <summary>Puis-je annuler ?</summary>
-          <p>Oui, gratuitement dans les 10 minutes qui suivent la commande, ou plus de 24 h avant l'intervention. À moins de 24 h, la moitié du prix est due ; si l'intervenant est déjà en route, le prix entier.</p>
-        </details>
-        <details>
-          <summary>Comment je paie ?</summary>
-          <p>Par carte, dans l'app. Le montant est réservé à la commande et prélevé après l'intervention. La facture est dans l'app.</p>
-        </details>
-        <details>
-          <summary>Et si le ménage n'est pas bien fait ?</summary>
-          <p>Vous le signalez dans l'app, photos à l'appui. Notre équipe compare avec vos photos de référence et tranche.</p>
-        </details>
-        <details>
-          <summary>Le ménage peut-il se commander tout seul ?</summary>
-          <p>Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu entre le départ et l'arrivée suivante.</p>
-        </details>
-        <details>
-          <summary>Ai-je droit au crédit d'impôt ?</summary>
-          <p>Oui, si votre Airbnb est votre résidence principale, ou une résidence secondaire que vous habitez aussi. Les conditions sont sous l'astérisque, en haut de la page.</p>
-        </details>
+        <details><summary>Comment fonctionne l'avance immédiate du crédit d'impôt ?</summary><p>Au lieu d'avancer tout le prix et de récupérer 50 % l'année suivante, vous ne payez que votre moitié au moment du ménage. Vous validez chaque prestation sur votre espace particulier de l'URSSAF, qui ne prélève que votre part. La première fois, l'URSSAF vous envoie un e-mail pour activer cet espace.</p></details>
+        <details><summary>Qui sont les intervenants ?</summary><p>Des auto-entrepreneurs et des sociétés de ménage. Avant leur première mission, nous vérifions leur identité et leur SIRET. Ils sont notés après chaque intervention.</p></details>
+        <details><summary>Que se passe-t-il si l'intervenant se désiste ?</summary><p>Votre demande repart aussitôt vers les autres intervenants disponibles, et vous êtes prévenu dans l'app. Si personne ne vient, rien n'est prélevé.</p></details>
+        <details><summary>Puis-je annuler ?</summary><p>Oui, gratuitement dans les 10 minutes qui suivent la commande, ou plus de 24 h avant l'intervention. À moins de 24 h, la moitié du prix est due ; si l'intervenant est déjà en route, le prix entier.</p></details>
+        <details><summary>Comment je paie ?</summary><p>Par carte, dans l'app. Le montant est réservé à la commande et prélevé après l'intervention. La facture est dans l'app.</p></details>
+        <details><summary>Et si le ménage n'est pas bien fait ?</summary><p>Vous le signalez dans l'app, photos à l'appui. Notre équipe compare avec vos photos de référence et tranche.</p></details>
+        <details><summary>Le ménage peut-il se commander tout seul ?</summary><p>Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu entre le départ et l'arrivée suivante.</p></details>
+        <details><summary>Ai-je droit au crédit d'impôt ?</summary><p>Oui, si votre Airbnb est votre résidence principale, ou une résidence secondaire que vous habitez aussi. Les conditions sont détaillées sous les exemples de prix.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="get" id="telecharger">
+  <section class="fin">
     <div class="wrap">
-      <p class="eyebrow">Commencer</p>
       <h2>Votre premier ménage, commandé en 2 minutes</h2>
-      <p class="intro">Créez votre compte, ajoutez votre logement, choisissez le jour. Sur ordinateur ou sur téléphone, sans rien installer.</p>
-      <div class="cta-row"><a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage</a></div>
-      <div class="stores">
-        <a class="store" data-store="ios" href="#telecharger">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2-.1 1.7-.8 3.1-.8s1.9.8 3.1.7c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.7-1-2.7-3.9zM14.3 5.8c.6-.8 1.1-1.9.9-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.3z"/></svg>
-          <span><small>Télécharger dans</small><b>l'App Store</b></span>
-        </a>
-        <a class="store" data-store="android" href="#telecharger">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.3c-.3.3-.5.7-.5 1.3v14.8c0 .6.2 1 .5 1.3l8.3-8.7zM13.9 13.1l2.6 2.7-9.7 5.5zM13.9 10.9L6.8 2.7l9.7 5.5zM17.6 9l3.1 1.8c.9.5.9 1.9 0 2.4L17.6 15l-2.9-3z"/></svg>
-          <span><small>Disponible sur</small><b>Google Play</b></span>
-        </a>
-      </div>
-      <p class="hint" id="soon-note" hidden>Les applications arrivent bientôt sur l'App Store et Google Play.</p>
-      <p class="runner-line">Vous faites du ménage, auto-entrepreneur ou société ? <a href="partenaires/">Devenez intervenant Didam</a></p>
+      <p>Sur ordinateur ou sur téléphone, sans rien installer.</p>
+      <div class="actions"><a class="btn" href="https://airclean-client.pages.dev/">Commander un ménage</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Didam · Ménage, check-in, check-out et petits travaux pour les locations courte et moyenne durée · Île-de-France et Normandie</span>
-    <span><a href="guides/">Guides</a> · <a href="guides/prix-menage-airbnb.html">Prix du ménage Airbnb</a> · <a href="menage-airbnb-ile-de-france.html">Paris et Île-de-France</a> · <a href="menage-airbnb-normandie.html">Normandie</a></span>
-    <span><a href="https://airclean-client.pages.dev/">Espace client</a> · <a href="partenaires/">Espace intervenant</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a> · © 2026</span>
+    <div>
+      <a class="logo" href="#" aria-label="Didam, accueil"><svg viewBox="-4 -170 596 176" role="img" aria-label="Didam"><g stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none">  <circle cx="50" cy="-50" r="36"/><line x1="86" y1="-150" x2="86" y2="-14"/>  <line x1="140" y1="-86" x2="140" y2="-14"/>  <circle cx="230" cy="-50" r="36"/><line x1="266" y1="-150" x2="266" y2="-14"/>  <circle cx="360" cy="-50" r="36"/><line x1="396" y1="-86" x2="396" y2="-14"/>  <path d="M454,-14 V-58 a30,30 0 0 1 60,0 V-14 M514,-58 a30,30 0 0 1 60,0 V-14"/></g><path transform="translate(117.0 -161.0) scale(1.9167)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F2A900"/></svg></a>
+      <p style="margin-top:14px">Tout pour votre Airbnb, en Île-de-France et en Normandie.</p>
+    </div>
+    <div><h4>Didam</h4><ul><li><a href="#services">Services</a></li><li><a href="#etat">50 % pris en charge</a></li><li><a href="#questions">Questions</a></li></ul></div>
+    <div><h4>Guides</h4><ul><li><a href="guides/">Tous les guides</a></li><li><a href="guides/prix-menage-airbnb.html">Prix du ménage Airbnb</a></li><li><a href="menage-airbnb-ile-de-france.html">Île-de-France</a></li><li><a href="menage-airbnb-normandie.html">Normandie</a></li></ul></div>
+    <div><h4>Accès</h4><ul><li><a href="https://airclean-client.pages.dev/">Espace client</a></li><li><a href="partenaires/">Devenir intervenant</a></li><li><a href="mailto:pchamla80@gmail.com">Nous écrire</a></li></ul></div>
+    <p class="bas">© 2026 Didam · <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky" aria-hidden="true">
-  <span><b>Tout pour votre Airbnb</b><br>l'État prend en charge 50 %*</span>
-  <a class="btn" href="https://airclean-client.pages.dev/" tabindex="-1">Commander</a>
-</div>
+<a class="btn fixe" id="fixe" href="https://airclean-client.pages.dev/" tabindex="-1">Commander un ménage</a>
 
 <script>
-/* ─── À RENSEIGNER le jour de la sortie : adresses des fiches sur les stores. ───
-   Tant qu'une adresse est vide, le bouton porte la mention « Bientôt » et ne mène nulle part. */
-var STORES = {
-  ios: "",      // ex. https://apps.apple.com/fr/app/…/id…
-  android: ""   // ex. https://play.google.com/store/apps/details?id=com.airclean.client
-};
-
 (function () {
-  var missing = false;
-  document.querySelectorAll(".store").forEach(function (a) {
-    var url = STORES[a.dataset.store];
-    if (url) { a.href = url; a.rel = "noopener"; return; }
-    missing = true;
-    a.setAttribute("aria-disabled", "true");
-    a.removeAttribute("href");
-    var s = document.createElement("span");
-    s.className = "soon"; s.textContent = "Bientôt";
-    a.appendChild(s);
-  });
-  document.getElementById("soon-note").hidden = !missing;
-
-  /* Barre « Commander » sur téléphone : elle apparaît une fois le premier écran passé. */
-  var sticky = document.getElementById("sticky");
-  var hero = document.querySelector(".hero");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (e) {
-      var on = !e[0].isIntersecting;
-      sticky.classList.toggle("on", on);
-      sticky.setAttribute("aria-hidden", on ? "false" : "true");
-    });
-    io.observe(hero);
-  }
-
-  /* Le téléphone d'exemple rejoue le suivi. Sans animation demandée, il reste sur « en route ». */
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var steps = [
-    { at: [34, 150], text: "Recherche d'un intervenant" },
-    { at: [34, 150], text: "Karim se rend au stock" },
-    { at: [92, 96],  text: "Votre linge est chargé" },
-    { at: [150, 49], text: "Karim arrive dans 8 min" },
-    { at: [238, 44], text: "Karim est sur place" }
-  ];
-  var rows = document.querySelectorAll("#track li");
-  var agent = document.getElementById("agent");
-  var status = document.getElementById("status");
-  var i = 3;
-  setInterval(function () {
-    i = (i + 1) % steps.length;
-    rows.forEach(function (li, n) { li.className = n < i ? "done" : n === i ? "now" : ""; });
-    agent.style.transform = "translate(" + steps[i].at[0] + "px, " + steps[i].at[1] + "px)";
-    status.textContent = steps[i].text;
-  }, 2800);
+  var e = document.getElementById("entete"), f = document.getElementById("fixe");
+  function maj() { var y = window.scrollY; e.classList.toggle("ombre", y > 8); f.classList.toggle("voir", y > 600); }
+  window.addEventListener("scroll", maj, { passive: true }); maj();
 })();
 </script>
 </body>
