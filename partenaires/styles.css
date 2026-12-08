@@ -52,7 +52,8 @@ main.wrap { padding-block: 16px 72px; display: grid; grid-template-columns: minm
 
 .lede { margin-top: 10px; color: var(--ink-2); max-width: 36em; }
 .note { color: var(--ink-2); font-size: .92rem; max-width: 46em; }
-.hint { color: var(--ink-3); font-size: .86rem; }
+/* `--ink-2` et non `--ink-3` : contraste 4,5:1 au moins (recette du 29/11/2026). */
+.hint { color: var(--ink-2); font-size: .86rem; }
 .loading { color: var(--ink-3); }
 .error { color: var(--danger); font-size: .92rem; }
 .banner { padding: 12px 16px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); }

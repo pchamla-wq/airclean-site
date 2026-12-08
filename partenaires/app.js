@@ -843,7 +843,7 @@
         pendingEmail = email;
         $("signup-form").hidden = true;
         $("code-form").hidden = false;
-        $("code-hint").textContent = "Saisissez le code à six chiffres envoyé à " + email + ".";
+        $("code-hint").textContent = "Saisissez le code à six chiffres envoyé à " + email + ". Rien reçu ? Regardez dans les spams.";
       },
       function (error) {
         $("signup-submit").disabled = false;
@@ -886,7 +886,7 @@
 
   if (!CONFIG.supabaseUrl || !CONFIG.publicKey || /service_role|^sb_secret_/.test(CONFIG.publicKey)) {
     $("loading").hidden = true;
-    banner("Cette page n'est pas configurée. Prévenez AirClean.");
+    banner("Cette page n'est pas configurée. Prévenez Didam.");
     return;
   }
   $("login-form").addEventListener("submit", login);
@@ -902,12 +902,21 @@
   $("login-apple").addEventListener("click", function () { providerLogin("apple"); });
   $("login-google").addEventListener("click", function () { providerLogin("google"); });
   $("show-signup").addEventListener("click", function (event) { event.preventDefault(); showChooser(true); });
-function showChooser(on) {
+  /**
+   * « Créer mon compte » : les deux statuts ouverts, seuls à l'écran (Apple, Google et la connexion
+   * sont masqués), amenés dans la vue sur un téléphone. Chaque statut ouvre directement son formulaire.
+   */
+  function showChooser(on) {
     $("login-form").hidden = on;
+    $("login-oauth").hidden = on;
+    $("go-signup").hidden = on;
     $("signup-form").hidden = true;
     $("code-form").hidden = true;
     $("type-chooser").hidden = !on;
     $("login-error").hidden = true;
+    var target = on ? $("chooser-title") : $("login-email");
+    if (target.scrollIntoView) target.scrollIntoView({ block: "center" });
+    target.focus({ preventScroll: true });
   }
   $("go-signup").addEventListener("click", function (event) { event.preventDefault(); showChooser(true); });
   $("chooser-back").addEventListener("click", function (event) { event.preventDefault(); showChooser(false); });
