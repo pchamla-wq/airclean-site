@@ -404,7 +404,7 @@
     );
     var text = "﻿" + rows.map(function (row) { return row.map(cell).join(";"); }).join("\r\n");
     var url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-    var link = el("a", { href: url, download: "releve-airclean.csv" });
+    var link = el("a", { href: url, download: "releve-didam.csv" });
     document.body.appendChild(link);
     link.click();
     link.remove();
