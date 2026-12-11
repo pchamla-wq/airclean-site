@@ -86,6 +86,14 @@
   },
   {
    "@type": "Question",
+   "name": "Comment contrôlez-vous le ménage ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vous photographiez une fois chaque pièce telle qu'elle doit être rendue : ce sont vos photos de référence. À la fin, l'intervenant photographie chaque pièce depuis le même endroit. Notre IA compare chaque photo à votre référence et notre équipe examine chaque écart. Vous recevez ensuite le rapport par e-mail : heures, intervenant et photos, pièce par pièce."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Et si le ménage n'est pas bien fait ?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -407,7 +415,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         <ul class="confiance" aria-label="Nos garanties">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Intervenants vérifiés</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paiement sécurisé</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Photos avant / après</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rapport photo envoyé</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prix fixé à l'avance</li>
         </ul>
         <a class="etat" href="#etat">
@@ -506,7 +514,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
       <div class="grille etapes">
         <div class="carte"><h3>Vous commandez</h3><p>Votre logement, le jour, le service. Le prix s'affiche avant de confirmer.</p></div>
         <div class="carte"><h3>L'intervenant arrive</h3><p>Le bureau fixe son heure de départ. Vous le suivez sur la carte.</p></div>
-        <div class="carte"><h3>Vous vérifiez</h3><p>Une photo de chaque pièce, contrôlée par l'IA puis par notre équipe.</p></div>
+        <div class="carte"><h3>On contrôle pour vous</h3><p>Vous montrez une fois, en photo, comment chaque pièce doit être rendue. À la fin, notre IA compare chaque photo à la vôtre, notre équipe examine chaque écart, et vous recevez le rapport.</p></div>
       </div>
     </div>
   </section>
@@ -520,7 +528,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
           <p>Vous voyez le travail en photos, puis vous le notez.</p>
           <ul class="points">
             <li><span class="pi"><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></span><b>Vous notez chaque ménage</b><span>De 1 à 5 étoiles, dans l'app, après l'intervention.</span></li>
-            <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><b>Photos avant / après</b><span>Une photo de chaque pièce, contrôlée par l'IA puis par notre équipe.</span></li>
+            <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><b>Contrôlé par nous, pas par vous</b><span>Chaque pièce comparée à votre photo de référence. Le rapport vous arrive par e-mail.</span></li>
             <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Sa note, avant qu'il vienne</b><span>Vous voyez qui vient et comment les hôtes l'ont noté.</span></li>
           </ul>
         </div>
@@ -543,7 +551,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Prix fixé à l'avance</h3><p>Aucune surprise, aucun supplément sans votre accord.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Rapide</h3><p>Commandé en 2 minutes. En urgence, un intervenant part sous 30 minutes.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>À l'heure</h3><p>Le bureau fixe l'heure de départ et suit chaque intervenant en direct.</p></div>
-        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><h3>Contrôlé en photos</h3><p>Vérifié par l'IA, puis par une personne de l'équipe.</p></div>
+        <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><h3>Contrôlé par nous</h3><p>Chaque photo comparée à votre photo de référence. Rapport envoyé à la fin.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Intervenants vérifiés</h3><p>Identité et SIRET contrôlés avant la première mission.</p></div>
         <div class="carte"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></span><h3>Une équipe qui répond</h3><p>Un souci ? Vous le signalez dans l'app, on tranche vite.</p></div>
       </div>
@@ -571,6 +579,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         <details><summary>Que se passe-t-il si l'intervenant se désiste ?</summary><p>Votre demande repart aussitôt vers les autres intervenants disponibles, et vous êtes prévenu dans l'app. Si personne ne vient, rien n'est prélevé.</p></details>
         <details><summary>Puis-je annuler ?</summary><p>Oui, gratuitement dans les 10 minutes qui suivent la commande, ou plus de 24 h avant l'intervention. À moins de 24 h, la moitié du prix est due ; si l'intervenant est déjà en route, le prix entier.</p></details>
         <details><summary>Comment je paie ?</summary><p>Par carte, dans l'app. Le montant est réservé à la commande et prélevé après l'intervention. La facture est dans l'app.</p></details>
+        <details><summary>Comment contrôlez-vous le ménage ?</summary><p>Vous photographiez une fois chaque pièce telle qu'elle doit être rendue : ce sont vos photos de référence. À la fin, l'intervenant photographie chaque pièce depuis le même endroit. Notre IA compare chaque photo à votre référence et notre équipe examine chaque écart. Vous recevez ensuite le rapport par e-mail : heures, intervenant et photos, pièce par pièce.</p></details>
         <details><summary>Et si le ménage n'est pas bien fait ?</summary><p>Vous le signalez dans l'app, photos à l'appui. Notre équipe compare avec vos photos de référence et tranche.</p></details>
         <details><summary>Le ménage peut-il se commander tout seul ?</summary><p>Oui, si vous le souhaitez. Collez le lien du calendrier de votre annonce Airbnb ou Booking : à chaque départ de voyageur, un ménage est prévu avant la prochaine arrivée.</p></details>
         <details><summary>Ai-je droit au crédit d'impôt ?</summary><p>Oui, pour le ménage de votre résidence principale, y compris quand vous la louez de temps en temps. Les conditions sont détaillées sous les exemples de prix.</p></details>
