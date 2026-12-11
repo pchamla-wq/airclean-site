@@ -1,5 +1,5 @@
 /* L'ouverture Didam sur le site (demande de Pierre-Yves, 8/12/2026) : comme dans les apps
-   (packages/mobile-kit/src/IntroLogo.tsx), le logo apparaît en fondu en grandissant un peu, avec le
+   (packages/mobile-kit/src/IntroLogo.tsx), le logo (symbole maison-serrure + « didam », charte du 11/12) apparaît en fondu en grandissant un peu, avec le
    « ta-DAM », puis la page apparaît en fondu. Un clic la passe. Une fois par onglet.
    Son : le navigateur refuse de jouer un son avant le premier geste du visiteur. On essaie tout de
    suite ; refusé, il part au premier clic ou toucher, seulement dans les 10 secondes. */
@@ -9,7 +9,7 @@
   var o = document.createElement("div");
   o.id = "intro";
   o.setAttribute("aria-hidden", "true");
-  o.innerHTML = '<svg viewBox="-4 -170 596 176"><g stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none">  <circle cx="50" cy="-50" r="36"/><line x1="86" y1="-150" x2="86" y2="-14"/>  <line x1="140" y1="-86" x2="140" y2="-14"/>  <circle cx="230" cy="-50" r="36"/><line x1="266" y1="-150" x2="266" y2="-14"/>  <circle cx="360" cy="-50" r="36"/><line x1="396" y1="-86" x2="396" y2="-14"/>  <path d="M454,-14 V-58 a30,30 0 0 1 60,0 V-14 M514,-58 a30,30 0 0 1 60,0 V-14"/></g><path transform="translate(117.0 -161.0) scale(1.9167)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F2A900"/></svg>';
+  o.innerHTML = '<div class="intro-logo"><svg viewBox="0 0 48 48"><path d="M24 5.5c1 0 2 .4 2.8 1.1l14 12.3c.8.7 1.2 1.7 1.2 2.7V39a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V21.6c0-1 .4-2 1.2-2.7l14-12.3c.8-.7 1.8-1.1 2.8-1.1z" fill="#F26B4E"/><path d="M24 20.5a4.5 4.5 0 0 1 2.4 8.3L27.6 36h-7.2l1.2-7.2A4.5 4.5 0 0 1 24 20.5z" fill="#1B2340"/><path class="etincelle" transform="translate(37 1) scale(.42)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F5B83D"/></svg><span>didam</span></div>';
   body.insertBefore(o, body.firstChild);
   root.classList.add("intro-ouverte");
 
