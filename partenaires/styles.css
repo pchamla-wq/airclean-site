@@ -1,30 +1,32 @@
 /* Espace partenaire — mêmes couleurs que le site vitrine, en version « outil » : dense, calme,
    lisible sur un ordinateur de bureau comme sur un téléphone. */
 :root {
-  --bg: #eef2f1;
+  /* Charte Didam du 11/12/2026 : crème, nuit, corail, pêche (docs/communication/marque-didam/CHARTE.md). */
+  --bg: #FFF7EE;
   --surface: #ffffff;
-  --surface-2: #f4f7f6;
-  --line: #dbe4e1;
-  --ink: #0f2e2b;
-  --ink-2: #4d6460;
-  --ink-3: #7c918c;
-  --brand: #0ea88f;
-  --brand-deep: #0b6e63;
-  --brand-soft: #d8f0ea;
-  --on-brand: #ffffff;
-  --warn: #9a5a00;
-  --warn-soft: #fdeed6;
-  --danger: #b3261e;
+  --surface-2: #FFF2E6;
+  --line: #F0E1D2;
+  --ink: #1B2340;
+  --ink-2: #4A5068;
+  --ink-3: #5A6078;
+  --brand: #F26B4E;
+  --brand-deep: #1B2340;
+  --brand-soft: #FDE6D8;
+  --on-brand: #1B2340;
+  --warn: #6E4A00;
+  --warn-soft: #FFF1D6;
+  --danger: #b3362b;
   --danger-soft: #fbe3e1;
+  --field-line: #9A8A7C;
   --display: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1715; --surface: #12221f; --surface-2: #172b27; --line: #243934;
-    --ink: #e9f2f0; --ink-2: #a9bdb8; --ink-3: #7f9590;
-    --brand: #2cc4a9; --brand-deep: #6fdcc7; --brand-soft: #16382f; --on-brand: #06231e;
-    --warn: #f0b860; --warn-soft: #3a2c12; --danger: #ff8a80; --danger-soft: #3d1a17;
+    --bg: #121829; --surface: #1B2340; --surface-2: #232C4D; --line: #333C5E;
+    --ink: #FFF7EE; --ink-2: #C9CEDD; --ink-3: #9AA1B8;
+    --brand: #F26B4E; --brand-deep: #F26B4E; --brand-soft: #3A2A35; --on-brand: #1B2340;
+    --warn: #f0b860; --warn-soft: #3a2c12; --danger: #ff8a80; --danger-soft: #3d1a17; --field-line: #6B7394;
     color-scheme: dark;
   }
 }
@@ -48,6 +50,8 @@ main.wrap { padding-block: 16px 72px; display: grid; grid-template-columns: minm
 .logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.2rem var(--display); text-decoration: none; }
 .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; }
 .logo-sub { font-weight: 500; color: var(--ink-3); }
+.logo-sym { width: 32px; height: 32px; flex: none; }
+.logo-nom { font-weight: 800; letter-spacing: -.04em; font-size: 1.35rem; }
 .who { display: flex; align-items: center; gap: 14px; font-size: .92rem; color: var(--ink-2); }
 
 .lede { margin-top: 10px; color: var(--ink-2); max-width: 36em; }
@@ -60,10 +64,10 @@ main.wrap { padding-block: 16px 72px; display: grid; grid-template-columns: minm
 
 /* Boutons et champs */
 .btn {
-  appearance: none; border: 0; cursor: pointer; padding: 11px 18px; border-radius: 12px;
+  appearance: none; border: 0; cursor: pointer; padding: 11px 18px; border-radius: 14px;
   background: var(--brand-deep); color: #fff; font: 600 .98rem var(--body);
 }
-@media (prefers-color-scheme: dark) { .btn { color: #06231e; } }
+@media (prefers-color-scheme: dark) { .btn { color: #1B2340; } }
 .btn:disabled { opacity: .55; cursor: default; }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
 .btn.danger { background: var(--danger); color: #fff; }
@@ -72,8 +76,8 @@ main.wrap { padding-block: 16px 72px; display: grid; grid-template-columns: minm
 .link { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--brand-deep); font: inherit; text-decoration: underline; }
 label { display: block; font-weight: 600; font-size: .92rem; margin-top: 14px; }
 input[type="text"], input[type="email"], input[type="password"], input[type="date"] {
-  display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border-radius: 10px;
-  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border-radius: 14px;
+  border: 1.5px solid var(--field-line, #9A8A7C); background: var(--surface); color: var(--ink); font: inherit;
 }
 input[type="file"] { display: block; margin-top: 8px; max-width: 100%; font: inherit; color: var(--ink-2); }
 fieldset { border: 1.5px solid var(--line); border-radius: 12px; margin: 16px 0 0; padding: 12px 14px 14px; min-width: 0; }
@@ -160,8 +164,8 @@ dialog p { margin-top: 10px; color: var(--ink-2); }
   margin: 0 0 12px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #e7f6ec;
-  color: #14632f;
+  background: #E3F1EA;
+  color: #1F5C47;
   font-weight: 600;
 }
 
