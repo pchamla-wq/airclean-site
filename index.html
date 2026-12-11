@@ -7,7 +7,7 @@
 <meta name="description" content="Ménage, check-in, check-out, linge et petites réparations de vos locations courte et moyenne durée, par des intervenants vérifiés. Prix fixés à l'avance, 50 % pris en charge par l'État*. Île-de-France et Normandie.">
 <link rel="canonical" href="https://didam.fr/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="#FFF7EE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Didam">
@@ -113,144 +113,200 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Charte Didam : nuit #13233F, lin #F7F4EE, menthe #1FC7A3, soleil #FFC93C, or #F2A900 ; Figtree.
-   Ton : calme et rassurant, peu de mots, des cartes blanches sur fond lin. */
+/* Charte Didam du 11/12/2026 (docs/communication/marque-didam/CHARTE.md) : crème #FFF7EE, nuit #1B2340,
+   corail #F26B4E (texte nuit dessus, jamais blanc), corail profond #B8432A (mots et liens), pêche #FDE6D8,
+   sauge #2F7D62 (confiance), miel #F5B83D (étoiles, jamais du texte). Unbounded (nom, titres, chiffres) + Figtree.
+   Ton : chaleureux, rassurant, propre ; peu de mots, des cartes blanches sur fond crème. */
 :root {
-  --nuit: #13233F; --lin: #F7F4EE; --menthe: #1FC7A3; --menthe-fonce: #0E8F75; --menthe-pale: #E3F6F0;
-  --soleil: #FFC93C; --or: #F2A900; --texte: #13233F; --doux: #56607a; --trait: #E6E0D5; --carte: #FFFFFF;
-  --r: 20px; --ombre: 0 1px 2px rgba(19,35,63,.06), 0 8px 24px rgba(19,35,63,.06);
+  --nuit: #1B2340; --nuit2: #4A5068; --nuit3: #5A6078; --creme: #FFF7EE; --carte: #FFFFFF;
+  --corail: #F26B4E; --corail-profond: #B8432A; --peche: #FDE6D8;
+  --sauge: #2F7D62; --sauge-pale: #E3F1EA; --sauge-texte: #1F5C47;
+  --miel: #F5B83D; --miel-pale: #FFF1D6;
+  --texte: #1B2340; --doux: #4A5068; --trait: #F0E1D2; --trait-fort: #E6D3C1;
+  --titres: "Unbounded", Figtree, system-ui, sans-serif;
+  --r: 24px; --ombre: 0 1px 2px rgba(27,35,64,.05), 0 10px 30px rgba(27,35,64,.06);
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; background: var(--lin); color: var(--texte); font: 17px/1.6 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--creme); color: var(--texte); font: 17px/1.6 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, svg { display: block; }
 a { color: inherit; }
-h1, h2, h3 { margin: 0; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
-h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 800; }
-h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; }
-h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--titres); font-weight: 700; letter-spacing: -.035em; line-height: 1.12; }
+h1 { font-size: clamp(32px, 5vw, 56px); }
+h2 { font-size: clamp(24px, 3.2vw, 36px); }
+h3 { font-size: 19px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
 p { margin: 0; }
 .wrap { max-width: 1140px; margin: 0 auto; padding-inline: max(4vw, 16px); }
 section { padding-block: clamp(56px, 8vw, 96px); }
-.titre { max-width: 640px; margin-bottom: 36px; }
+.titre { max-width: 680px; margin-bottom: 36px; }
 .titre p { color: var(--doux); margin-top: 12px; font-size: 18px; }
 .nw { white-space: nowrap; }
 
-/* Boutons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--nuit); color: var(--lin); font-weight: 700; text-decoration: none; transition: transform .15s, background .15s; }
-.btn:hover { background: #1d3257; transform: translateY(-1px); }
-.btn.clair { background: transparent; color: var(--nuit); box-shadow: inset 0 0 0 1.5px var(--nuit); }
-.btn.clair:hover { background: rgba(19,35,63,.05); }
-.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--menthe); outline-offset: 3px; }
+/* Logo : symbole maison-serrure + « didam » en Unbounded 700 minuscules */
+.logo { display: inline-flex; align-items: center; gap: 9px; color: var(--nuit); text-decoration: none; flex: none; }
+.logo svg { width: 36px; height: 36px; flex: none; }
+.logo span { font: 700 26px/1 var(--titres); letter-spacing: -.04em; }
+
+/* Boutons : coins 14 px. Corail = appel principal (texte nuit), nuit = accès, clair = secondaire. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 14px; background: var(--nuit); color: #fff; font-weight: 700; text-decoration: none; transition: transform .15s, background .15s; }
+.btn:hover { background: #2a3458; transform: translateY(-1px); }
+.btn.corail { background: var(--corail); color: var(--nuit); font-weight: 800; }
+.btn.corail:hover { background: #F47E64; }
+.btn.clair { background: var(--carte); color: var(--nuit); box-shadow: inset 0 0 0 1.5px var(--trait-fort); }
+.btn.clair:hover { box-shadow: inset 0 0 0 1.5px var(--nuit); background: var(--carte); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--corail-profond); outline-offset: 3px; }
 
 /* En-tête */
-.entete { position: sticky; top: 0; z-index: 10; background: rgba(247,244,238,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; }
+.entete { position: sticky; top: 0; z-index: 10; background: rgba(255,247,238,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; }
 .entete.ombre { border-bottom-color: var(--trait); }
 .entete .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
-.logo { color: var(--nuit); flex: none; }
-.logo svg { height: 28px; width: auto; }
 .menu { display: flex; gap: 22px; margin-right: auto; white-space: nowrap; }
-.lien, .entete .btn { white-space: nowrap; }
-@media (max-width: 1100px) { .menu { display: none; } .entete .lien { margin-left: auto; } }
+.entete .btn { white-space: nowrap; min-height: 44px; padding: 0 18px; font-size: 15px; }
+.entete .btn.clair { margin-right: -16px; }
+@media (max-width: 1100px) { .menu { display: none; } .entete .btn.clair { margin-left: auto; } }
 @media (max-width: 720px) { .entete .btn { margin-left: auto; } }
-.menu a, .lien { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--doux); }
-.menu a:hover, .lien:hover { color: var(--nuit); }
-.entete .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.menu a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--doux); }
+.menu a:hover { color: var(--nuit); }
 
 /* Ouverture */
-.ouverture { padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px); }
+.ouverture { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 7vw, 96px); }
 .ouverture .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.pastille { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--carte); box-shadow: var(--ombre); font-size: 14px; font-weight: 600; color: var(--doux); }
-.pastille i { width: 8px; height: 8px; border-radius: 50%; background: var(--menthe); }
+.pastille { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--peche); font-size: 14px; font-weight: 700; color: var(--nuit); }
+.pastille i { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); }
 .ouverture h1 { margin-top: 22px; }
-.ouverture h1 em { font-style: normal; color: var(--menthe-fonce); }
+.ouverture h1 em, .titre h2 em { font-style: normal; color: var(--corail-profond); }
 .chapeau { font-size: clamp(18px, 1.6vw, 20px); color: var(--doux); margin-top: 20px; max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.etat { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 16px 20px; background: var(--carte); border-radius: var(--r); box-shadow: var(--ombre); max-width: 460px; text-decoration: none; }
-.etat .rond { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--soleil); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: var(--nuit); }
+.confiance { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.confiance li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 10px; border-radius: 999px; background: var(--sauge-pale); color: var(--sauge-texte); font-size: 14.5px; font-weight: 700; }
+.confiance svg { width: 17px; height: 17px; stroke: var(--sauge); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.etat { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 16px 20px; background: var(--carte); border-radius: var(--r); box-shadow: var(--ombre); max-width: 460px; text-decoration: none; }
+.etat .rond { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--corail); display: grid; place-items: center; font: 700 14px var(--titres); letter-spacing: -.04em; color: var(--nuit); }
 .etat b { display: block; font-size: 17px; }
 .etat span { font-size: 15px; color: var(--doux); }
-.etat s { color: #9aa1b2; }
-.confiance { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: var(--doux); }
-.confiance li { display: flex; align-items: center; gap: 8px; }
-.confiance svg { width: 18px; height: 18px; stroke: var(--menthe-fonce); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.etat s { color: var(--nuit3); }
 
-/* Téléphone de l'ouverture */
+/* Téléphone de l'ouverture (illustration de l'app) */
 .scene { position: relative; justify-self: center; width: min(100%, 420px); }
-.scene::before { content: ""; position: absolute; inset: 8% -4% 4%; border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%; background: var(--menthe-pale); }
-.tel { position: relative; width: 272px; margin: 0 auto; padding: 12px; border-radius: 44px; background: var(--nuit); box-shadow: 0 30px 60px rgba(19,35,63,.25); }
+.scene::before { content: ""; position: absolute; inset: 8% -4% 4%; border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%; background: var(--peche); }
+.tel { position: relative; width: 272px; margin: 0 auto; padding: 12px; border-radius: 44px; background: var(--nuit); box-shadow: 0 30px 60px rgba(27,35,64,.22); }
 .ecran { border-radius: 34px; overflow: hidden; background: #fff; }
-.carte-plan { height: 180px; background: #EEF3EF; }
+.carte-plan { height: 170px; background: #FBEFE4; }
 .carte-plan .route { fill: none; stroke: #fff; stroke-width: 10; }
-.carte-plan .trajet { fill: none; stroke: var(--menthe); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 7; }
-.suivi { padding: 16px 18px 20px; }
+.carte-plan .trajet { fill: none; stroke: var(--corail); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 7; }
+.suivi { padding: 14px 18px 18px; }
 .suivi small { font-size: 12px; color: var(--doux); font-weight: 600; }
 .suivi strong { display: block; font-size: 18px; margin-top: 2px; }
-.suivi ol { list-style: none; margin: 14px 0 0; padding: 0; font-size: 13.5px; }
-.suivi li { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--doux); }
-.suivi li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #cfd4de; }
-.suivi li.fait::before { background: var(--menthe); border-color: var(--menthe); }
+.qui { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 10px; border-radius: 14px; background: var(--creme); font-size: 13.5px; }
+.qui .av { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--peche); color: var(--corail-profond); display: grid; place-items: center; font: 700 13px var(--titres); }
+.qui b { display: block; font-size: 14px; }
+.qui .note { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font: 700 14px var(--titres); letter-spacing: -.02em; }
+.qui .note svg { width: 15px; height: 15px; fill: var(--miel); }
+.qui .v { display: inline-flex; align-items: center; gap: 4px; color: var(--sauge-texte); font-size: 12px; font-weight: 700; }
+.qui .v svg { width: 12px; height: 12px; stroke: var(--sauge); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.suivi ol { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13.5px; }
+.suivi li { display: flex; align-items: center; gap: 10px; padding: 4px 0; color: var(--doux); }
+.suivi li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--trait-fort); }
+.suivi li.fait::before { background: var(--sauge); border-color: var(--sauge); }
 .suivi li.encours { color: var(--nuit); font-weight: 700; }
-.suivi li.encours::before { border-color: var(--menthe); box-shadow: 0 0 0 4px var(--menthe-pale); }
-.bulle { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(19,35,63,.14); font-size: 14px; font-weight: 600; }
-.bulle i { width: 30px; height: 30px; border-radius: 50%; background: var(--menthe); display: grid; place-items: center; }
+.suivi li.encours::before { border-color: var(--corail); box-shadow: 0 0 0 4px var(--peche); }
+.bulle { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(27,35,64,.12); font-size: 14px; font-weight: 700; }
+.bulle i { width: 30px; height: 30px; border-radius: 50%; background: var(--sauge); display: grid; place-items: center; }
 .bulle i svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.bulle.b1 { left: -8%; top: 30%; }
-.bulle.b2 { right: -4%; top: 12%; }
-.bulle.b2 i { background: var(--soleil); }
+.bulle.b1 { left: -8%; top: 21%; }
+.bulle.b2 { right: -4%; top: 10%; }
+.bulle.b2 i { background: var(--miel); }
 .bulle.b2 i svg { stroke: var(--nuit); }
+.legende { position: relative; text-align: center; margin-top: 14px; font-size: 12.5px; color: var(--nuit3); }
 
 /* Services */
 .grille { display: grid; gap: 20px; }
 .services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .carte { background: var(--carte); border-radius: var(--r); padding: 26px; box-shadow: var(--ombre); }
 .services .carte { display: flex; flex-direction: column; }
-.ico { width: 52px; height: 52px; border-radius: 16px; background: var(--menthe-pale); display: grid; place-items: center; margin-bottom: 18px; }
-.ico svg { width: 26px; height: 26px; stroke: var(--menthe-fonce); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico { width: 52px; height: 52px; border-radius: 16px; background: var(--peche); display: grid; place-items: center; margin-bottom: 18px; }
+.ico svg { width: 26px; height: 26px; stroke: var(--corail-profond); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .carte p { color: var(--doux); margin-top: 8px; font-size: 16px; }
 .prix { margin-top: auto; padding-top: 18px; font-size: 15px; color: var(--doux); }
-.prix b { font-size: 22px; color: var(--nuit); }
+.prix b { font: 700 22px var(--titres); letter-spacing: -.03em; color: var(--nuit); }
 .prix-lien { margin-top: 22px; }
-.prix-lien a { font-weight: 700; color: var(--menthe-fonce); }
+.prix-lien a { font-weight: 700; color: var(--corail-profond); }
 
 /* 50 % */
-.moitie { background: var(--nuit); color: var(--lin); border-radius: 32px; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-.moitie h2 em { font-style: normal; color: var(--soleil); }
-.moitie > div > p { color: #c9d2e3; margin-top: 16px; font-size: 18px; max-width: 30em; }
+.moitie { background: var(--nuit); color: var(--creme); border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.moitie h2 em { font-style: normal; color: var(--corail); }
+.moitie > div > p { color: #C9CEDD; margin-top: 16px; font-size: 18px; max-width: 30em; }
 .exemples { background: rgba(255,255,255,.06); border-radius: var(--r); padding: 8px 24px; }
 .exemples div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
 .exemples div:last-of-type { border-bottom: 0; }
-.exemples span { color: #c9d2e3; }
-.exemples s { color: #8d97ad; margin-right: 10px; }
-.exemples b { font-size: 22px; color: #fff; }
-.conditions { font-size: 13.5px; line-height: 1.5; color: #aab3c5; margin-top: 18px; }
+.exemples span { color: #C9CEDD; }
+.exemples s { color: #9AA1B8; margin-right: 10px; }
+.exemples b { font: 700 20px var(--titres); letter-spacing: -.03em; color: #fff; }
+.conditions { font-size: 13.5px; line-height: 1.5; color: #B4BACC; margin-top: 18px; }
 
 /* Étapes */
 .etapes { grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: e; }
 .etapes .carte { position: relative; padding-top: 30px; }
-.etapes .carte::before { counter-increment: e; content: counter(e); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--nuit); color: var(--lin); font-weight: 800; margin-bottom: 18px; }
+.etapes .carte::before { counter-increment: e; content: counter(e); display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--corail); color: var(--nuit); font: 700 17px var(--titres); margin-bottom: 18px; }
+
+/* Avis et notes */
+.notes { background: var(--peche); border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.etoiles { display: flex; gap: 4px; margin-bottom: 18px; }
+.etoiles svg { width: 26px; height: 26px; fill: var(--miel); }
+.notes h2 em { font-style: normal; color: var(--corail-profond); }
+.notes > div:first-child > p { color: var(--doux); margin-top: 14px; font-size: 18px; max-width: 30em; }
+.points { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; }
+.points li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 14px; align-items: start; }
+.points .pi { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; background: var(--carte); display: grid; place-items: center; }
+.points .pi svg { width: 21px; height: 21px; stroke: var(--corail-profond); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.points .pi svg.plein { fill: var(--miel); stroke: none; }
+.points b { font-size: 17px; }
+.points span { color: var(--doux); font-size: 15.5px; }
+.maquette { background: var(--carte); border-radius: var(--r); padding: 22px; box-shadow: var(--ombre); max-width: 400px; width: 100%; justify-self: center; }
+.maquette .tete { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.maquette .v, .maquette .gros { white-space: nowrap; }
+.maquette .av { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--peche); color: var(--corail-profond); display: grid; place-items: center; font: 700 18px var(--titres); }
+.maquette .tete b { display: block; font-size: 17px; }
+.maquette .v { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; padding: 2px 9px 2px 7px; border-radius: 999px; background: var(--sauge-pale); color: var(--sauge-texte); font-size: 12.5px; font-weight: 700; }
+.maquette .v svg { width: 13px; height: 13px; stroke: var(--sauge); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.maquette .gros { margin-left: auto; text-align: right; font: 700 26px/1 var(--titres); letter-spacing: -.03em; }
+.maquette .gros small { display: block; margin-top: 4px; font: 600 11.5px Figtree, sans-serif; letter-spacing: 0; color: var(--nuit3); }
+.maquette .gros svg { display: inline-block; width: 20px; height: 20px; fill: var(--miel); vertical-align: -2px; }
+.maquette hr { border: 0; border-top: 1px solid var(--trait); margin: 18px 0; }
+.maquette .q { font-weight: 700; font-size: 15px; }
+.maquette .choix { display: flex; gap: 6px; margin-top: 10px; }
+.maquette .choix svg { width: 34px; height: 34px; fill: var(--miel); }
+.maquette .choix svg.vide { fill: none; stroke: var(--trait-fort); stroke-width: 1.5; }
+.maquette .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.maquette .photos span { display: flex; align-items: flex-end; height: 64px; padding: 6px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+.maquette .photos .av1 { background: repeating-linear-gradient(135deg, #F3E3D5 0 8px, #EBD6C3 8px 16px); color: var(--nuit2); }
+.maquette .photos .ap1 { background: var(--sauge-pale); color: var(--sauge-texte); }
+.maquette .legende { margin-top: 14px; text-align: left; }
 
 /* Engagements */
 .engagements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .engagements .carte { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
-.engagements .ico { margin: 0; grid-row: span 2; }
+.engagements .ico { margin: 0; grid-row: span 2; background: var(--sauge-pale); }
+.engagements .ico svg { stroke: var(--sauge); }
 .engagements p { margin-top: 2px; }
 
 /* Zones */
 .zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.zones a.carte { text-decoration: none; transition: transform .15s; }
-.zones a.carte:hover { transform: translateY(-2px); }
+.zones a.carte { text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.zones a.carte:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--corail), var(--ombre); }
+.zones h3 { font: 700 22px var(--titres); letter-spacing: -.03em; }
 .zones .villes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.zones .villes span { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: var(--lin); color: var(--doux); font-weight: 600; }
+.zones .villes span { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: var(--peche); color: var(--nuit); font-weight: 600; }
 
 /* Questions */
 .faq { max-width: 780px; }
 .faq details { background: var(--carte); border-radius: 16px; box-shadow: var(--ombre); margin-bottom: 12px; }
 .faq summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 24px; font-weight: 700; position: relative; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 500; color: var(--menthe-fonce); }
+.faq summary::after { content: "+"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 500; color: var(--corail-profond); }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { padding: 0 24px 22px; color: var(--doux); }
 
@@ -261,7 +317,8 @@ section { padding-block: clamp(56px, 8vw, 96px); }
 .fin .actions { justify-content: center; }
 footer { border-top: 1px solid var(--trait); padding-block: 40px; font-size: 15px; color: var(--doux); }
 footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
-footer .logo svg { height: 24px; }
+footer .logo svg { width: 30px; height: 30px; }
+footer .logo span { font-size: 22px; }
 footer h4 { margin: 0 0 10px; font-size: 14px; color: var(--nuit); }
 footer ul { list-style: none; margin: 0; padding: 0; }
 footer li { padding: 3px 0; }
@@ -278,33 +335,44 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
   .engagements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
-  .ouverture .wrap, .moitie { grid-template-columns: minmax(0, 1fr); }
+  .ouverture .wrap, .moitie, .notes { grid-template-columns: minmax(0, 1fr); }
   .scene { margin-top: 12px; }
   .etapes, .zones { grid-template-columns: minmax(0, 1fr); }
   footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .entete .lien { display: none; }
+  .entete .btn.clair { display: none; }
+  .logo span { font-size: 23px; }
+  .logo svg { width: 32px; height: 32px; }
   .services, .engagements { grid-template-columns: minmax(0, 1fr); }
   .actions .btn { flex: 1 1 100%; }
   .tel { width: 236px; }
   .bulle { font-size: 13px; padding: 10px 12px; }
   .bulle.b1 { left: 0; }
   .bulle.b2 { right: 0; }
-  .fixe { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; transform: translateY(150%); transition: transform .25s; box-shadow: 0 10px 30px rgba(19,35,63,.3); }
+  .exemples { padding: 4px 16px; }
+  .exemples b { font-size: 17px; }
+  .maquette { padding: 18px; }
+  .maquette .choix svg { width: 30px; height: 30px; }
+  .fixe { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; transform: translateY(150%); transition: transform .25s; box-shadow: 0 10px 30px rgba(27,35,64,.25); }
   .fixe.voir { transform: none; }
   footer .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
-/* Ouverture Didam (assets/intro.js) : logo en fondu sur fond nuit, puis la page. */
-#intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #13233F; color: #F7F4EE; transition: opacity .5s ease-out; cursor: pointer; }
-#intro svg { width: min(240px, 60vw); height: auto; opacity: 0; transform: scale(.88); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
-#intro.on svg { opacity: 1; transform: none; }
+/* Ouverture Didam (assets/intro.js) : symbole + « didam » en fondu sur fond nuit, l'étincelle qui brille, puis la page. */
+#intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #1B2340; color: #FFF7EE; transition: opacity .5s ease-out; cursor: pointer; }
+#intro .intro-logo { display: flex; align-items: center; gap: 14px; opacity: 0; transform: scale(.88); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+#intro .intro-logo svg { width: min(84px, 20vw); height: auto; }
+#intro .intro-logo span { font: 700 min(64px, 15vw)/1 "Unbounded", Figtree, sans-serif; letter-spacing: -.04em; }
+#intro .etincelle { transform-box: fill-box; transform-origin: center; }
+#intro.on .intro-logo { opacity: 1; transform: none; }
+#intro.on .etincelle { animation: brille .7s .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes brille { from { opacity: 0; scale: .2; } 60% { opacity: 1; scale: 1.35; } to { scale: 1; } }
 #intro.fin { opacity: 0; pointer-events: none; }
 .intro-ouverte, .intro-ouverte body { overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { #intro svg { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #intro .intro-logo { transform: none; } #intro.on .etincelle { animation: none; } }
 </style>
 </head>
 <body>
@@ -312,7 +380,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
 
 <header class="entete" id="entete">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Didam, accueil"><svg viewBox="-4 -170 596 176" role="img" aria-label="Didam"><g stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none">  <circle cx="50" cy="-50" r="36"/><line x1="86" y1="-150" x2="86" y2="-14"/>  <line x1="140" y1="-86" x2="140" y2="-14"/>  <circle cx="230" cy="-50" r="36"/><line x1="266" y1="-150" x2="266" y2="-14"/>  <circle cx="360" cy="-50" r="36"/><line x1="396" y1="-86" x2="396" y2="-14"/>  <path d="M454,-14 V-58 a30,30 0 0 1 60,0 V-14 M514,-58 a30,30 0 0 1 60,0 V-14"/></g><path transform="translate(117.0 -161.0) scale(1.9167)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F2A900"/></svg></a>
+    <a class="logo" href="#" aria-label="Didam, accueil"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5.5c1 0 2 .4 2.8 1.1l14 12.3c.8.7 1.2 1.7 1.2 2.7V39a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V21.6c0-1 .4-2 1.2-2.7l14-12.3c.8-.7 1.8-1.1 2.8-1.1z" fill="#F26B4E"/><path d="M24 20.5a4.5 4.5 0 0 1 2.4 8.3L27.6 36h-7.2l1.2-7.2A4.5 4.5 0 0 1 24 20.5z" fill="#1B2340"/><path transform="translate(37 1) scale(.42)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F5B83D"/></svg><span>didam</span></a>
     <nav class="menu" aria-label="Sections">
       <a href="#services">Services</a>
       <a href="#etat">50 % pris en charge</a>
@@ -320,7 +388,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
       <a href="#questions">Questions</a>
       <a href="guides/">Guides</a>
     </nav>
-    <a class="lien" href="partenaires/">Devenir intervenant</a>
+    <a class="btn clair" href="partenaires/">Devenir intervenant</a>
     <a class="btn" href="https://client.didam.fr/">Espace client</a>
   </div>
 </header>
@@ -333,32 +401,34 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         <h1>Tout pour votre Airbnb, <em>en toute sérénité.</em></h1>
         <p class="chapeau">Ménage, accueil des voyageurs, linge et petites réparations de vos locations courte et moyenne durée, par des intervenants vérifiés. Vous commandez en 2 minutes, on s'occupe du reste.</p>
         <div class="actions">
-          <a class="btn" href="https://client.didam.fr/">Commander un ménage</a>
+          <a class="btn corail" href="https://client.didam.fr/">Commander un ménage</a>
           <a class="btn clair" href="#services">Voir les prix</a>
         </div>
+        <ul class="confiance" aria-label="Nos garanties">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Intervenants vérifiés</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paiement sécurisé</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Photos avant / après</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prix fixé à l'avance</li>
+        </ul>
         <a class="etat" href="#etat">
           <span class="rond">50&nbsp;%</span>
           <span><b>L'État prend en charge 50&nbsp;%*</b><span>Studio&nbsp;: <s>39&nbsp;€</s> 19,50&nbsp;€ après crédit d'impôt</span></span>
         </a>
-        <ul class="confiance">
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prix fixé à l'avance</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Intervenants vérifiés</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chaque pièce en photo</li>
-        </ul>
       </div>
 
-      <div class="scene" aria-hidden="true">
+      <div class="scene" role="img" aria-label="Exemple d'écran de l'app : suivi de l'intervenant en route, sa note et ses étapes">
         <div class="tel">
           <div class="ecran">
             <svg class="carte-plan" viewBox="0 0 248 180" width="100%" preserveAspectRatio="xMidYMid slice">
               <path class="route" d="M-10 140 L260 112"/><path class="route" d="M60 -10 L100 190"/><path class="route" d="M170 -10 L190 190"/><path class="route" d="M-10 48 L260 36"/>
               <path class="trajet" d="M30 138 L92 130 L80 44 L200 38"/>
-              <circle cx="200" cy="38" r="9" fill="#13233F"/><circle cx="200" cy="38" r="3.5" fill="#FFC93C"/>
-              <circle cx="128" cy="41" r="13" fill="#1FC7A3" opacity=".25"/><circle cx="128" cy="41" r="7" fill="#1FC7A3"/>
+              <circle cx="200" cy="38" r="9" fill="#1B2340"/><circle cx="200" cy="38" r="3.5" fill="#F5B83D"/>
+              <circle cx="128" cy="41" r="13" fill="#F26B4E" opacity=".25"/><circle cx="128" cy="41" r="7" fill="#F26B4E"/>
             </svg>
             <div class="suivi">
               <small>Ménage · Paris 11<sup>e</sup></small>
               <strong>Karim arrive dans 8 min</strong>
+              <div class="qui"><span class="av">K</span><span><b>Karim</b><span class="v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vérifié</span></span><span class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4,8</span></div>
               <ol>
                 <li class="fait">Commande confirmée</li>
                 <li class="fait">Karim a accepté</li>
@@ -370,6 +440,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
         </div>
         <div class="bulle b1"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>8 photos vérifiées</div>
         <div class="bulle b2"><i><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></i>Arrivé à l'heure</div>
+        <p class="legende">Exemple d'écran de l'app</p>
       </div>
     </div>
   </div>
@@ -440,6 +511,31 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
     </div>
   </section>
 
+  <section id="notes" style="padding-top:0">
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <div class="etoiles" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div>
+          <h2>Chaque ménage est <em>noté par l'hôte</em></h2>
+          <p>Vous voyez le travail en photos, puis vous le notez.</p>
+          <ul class="points">
+            <li><span class="pi"><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></span><b>Vous notez chaque ménage</b><span>De 1 à 5 étoiles, dans l'app, après l'intervention.</span></li>
+            <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><b>Photos avant / après</b><span>Une photo de chaque pièce, contrôlée par l'IA puis par notre équipe.</span></li>
+            <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Sa note, avant qu'il vienne</b><span>Vous voyez qui vient et comment les hôtes l'ont noté.</span></li>
+          </ul>
+        </div>
+        <div class="maquette" role="img" aria-label="Exemple d'écran de l'app : la fiche d'un intervenant et la note du ménage">
+          <div class="tete"><span class="av">K</span><span><b>Karim</b><span class="v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Identité et SIRET vérifiés</span></span><span class="gros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4,8<small>noté par les hôtes</small></span></div>
+          <div class="photos"><span class="av1">Avant</span><span class="ap1">Après</span></div>
+          <hr>
+          <p class="q">Comment s'est passé ce ménage&nbsp;?</p>
+          <div class="choix"><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg class="vide" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div>
+          <p class="legende">Exemple d'écran de l'app, pas un avis réel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-top:0">
     <div class="wrap">
       <div class="titre"><h2>Pourquoi les hôtes nous font confiance</h2></div>
@@ -486,7 +582,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
     <div class="wrap">
       <h2>Votre premier ménage, commandé en 2 minutes</h2>
       <p>Sur ordinateur ou sur téléphone, sans rien installer.</p>
-      <div class="actions"><a class="btn" href="https://client.didam.fr/">Commander un ménage</a></div>
+      <div class="actions"><a class="btn corail" href="https://client.didam.fr/">Commander un ménage</a></div>
     </div>
   </section>
 </main>
@@ -494,7 +590,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="#" aria-label="Didam, accueil"><svg viewBox="-4 -170 596 176" role="img" aria-label="Didam"><g stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none">  <circle cx="50" cy="-50" r="36"/><line x1="86" y1="-150" x2="86" y2="-14"/>  <line x1="140" y1="-86" x2="140" y2="-14"/>  <circle cx="230" cy="-50" r="36"/><line x1="266" y1="-150" x2="266" y2="-14"/>  <circle cx="360" cy="-50" r="36"/><line x1="396" y1="-86" x2="396" y2="-14"/>  <path d="M454,-14 V-58 a30,30 0 0 1 60,0 V-14 M514,-58 a30,30 0 0 1 60,0 V-14"/></g><path transform="translate(117.0 -161.0) scale(1.9167)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F2A900"/></svg></a>
+      <a class="logo" href="#" aria-label="Didam, accueil"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5.5c1 0 2 .4 2.8 1.1l14 12.3c.8.7 1.2 1.7 1.2 2.7V39a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V21.6c0-1 .4-2 1.2-2.7l14-12.3c.8-.7 1.8-1.1 2.8-1.1z" fill="#F26B4E"/><path d="M24 20.5a4.5 4.5 0 0 1 2.4 8.3L27.6 36h-7.2l1.2-7.2A4.5 4.5 0 0 1 24 20.5z" fill="#1B2340"/><path transform="translate(37 1) scale(.42)" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#F5B83D"/></svg><span>didam</span></a>
       <p style="margin-top:14px">Tout pour votre Airbnb, en Île-de-France et en Normandie.</p>
     </div>
     <div><h4>Didam</h4><ul><li><a href="#services">Services</a></li><li><a href="#etat">50 % pris en charge</a></li><li><a href="#questions">Questions</a></li></ul></div>
@@ -504,7 +600,7 @@ footer .bas { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(
   </div>
 </footer>
 
-<a class="btn fixe" id="fixe" href="https://client.didam.fr/" tabindex="-1">Commander un ménage</a>
+<a class="btn corail fixe" id="fixe" href="https://client.didam.fr/" tabindex="-1">Commander un ménage</a>
 
 <script>
 (function () {
